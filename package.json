@@ -1,0 +1,40 @@
+{
+  "name": "emo-note",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "clean": "node -e \"require('fs').rmSync('.next', { recursive: true, force: true })\"",
+    "dev:clean": "npm run clean && npm run dev",
+    "build:clean": "npm run clean && npm run build",
+    "gateway": "cd gateway && npx ts-node src/index.ts",
+    "dev:all": "concurrently -n web,gateway -c blue,green \"npm run dev\" \"npm run gateway\""
+  },
+  "dependencies": {
+    "@music163/ncm-cli": "^0.1.4",
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.5.0",
+    "@tailwindcss/postcss": "^4.2.2",
+    "@types/three": "^0.183.1",
+    "clsx": "^2.1.1",
+    "idb": "^8.0.3",
+    "NeteaseCloudMusicApi": "^4.32.0",
+    "next": "^15.5.14",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "tailwind-merge": "^3.5.0",
+    "three": "^0.183.2",
+    "typescript": "^6.0.2",
+    "zustand": "^5.0.12"
+  },
+  "devDependencies": {
+    "@tailwindcss/typography": "^0.5.19",
+    "@types/node": "^25.5.2",
+    "@types/qrcode": "^1.5.6",
+    "concurrently": "^9.2.1",
+    "eslint": "^10.2.0",
+    "tailwindcss": "^4.2.2"
+  }
+}

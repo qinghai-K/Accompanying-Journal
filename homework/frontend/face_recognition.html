@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Figure · 人脸识别与表情监控</title>
+    <style>
+      :root {
+        --bg: #0d0d12;
+        --card: rgba(26, 26, 36, 0.9);
+        --text: #f0f0f5;
+        --muted: #8888a0;
+        --border: rgba(255, 255, 255, 0.08);
+        --red: #ff4757;
+        --blue: #5352ed;
+        --green: #2ed573;
+        --r: 16px;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        padding: 24px;
+      }
+      .wrap { max-width: 720px; margin: 0 auto; }
+      h1 { font-size: 22px; margin-bottom: 8px; }
+      .sub { color: var(--muted); font-size: 13px; margin-bottom: 24px; line-height: 1.5; }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--r);
+        padding: 20px;
+        margin-bottom: 16px;
+      }
+      .row { margin-bottom: 12px; }
+      label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+      input {
+        width: 100%; padding: 10px 12px; border-radius: 10px;
+        border: 1px solid var(--border); background: #16161d; color: var(--text);
+      }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px;
+        border: none; border-radius: 10px; cursor: pointer; font-weight: 600;
+        background: linear-gradient(135deg, var(--red), #ff6b81); color: #fff;
+      }
+      .btn-secondary { background: #16161d; border: 1px solid var(--border); color: var(--text); }
+      .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+      .grid { display: grid; gap: 10px; }
+      .kv {
+        display: flex; justify-content: space-between; font-size: 14px;
+        padding: 8px 0; border-bottom: 1px solid var(--border);
+      }
+      .kv:last-child { border-bottom: none; }
+      .badge {
+        padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+        background: rgba(136, 136, 160, 0.2); color: var(--muted);
+      }
+      .badge.on { background: rgba(46, 213, 115, 0.2); color: var(--green); }
+      .scores { margin-top: 12px; max-height: 200px; overflow-y: auto; }
+      .srow {
+        display: grid; grid-template-columns: 72px 1fr 42px; gap: 8px; align-items: center;
+        font-size: 11px; margin-bottom: 6px;
+      }
+      .bar { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+      .bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--blue), var(--red)); }
+      .explain { margin-top: 12px; font-size: 12px; color: var(--muted); line-height: 1.5; min-height: 3em; }
+      .log { font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted); max-height: 120px; overflow-y: auto; white-space: pre-wrap; }
+      a.link { color: var(--blue); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>摄像头 · 人脸检测与表情</h1>
+      <p class="sub">
+        订阅 MQTT 主题 <code>figure/&lt;id&gt;/emotion/face</code> 与
+        <code>figure/&lt;id&gt;/emotion/value/face</code>，与 Python 后端
+        <code>CameraEmotionService</code> 一致。此为检测 + 表情分类，不进行身份辨认。
+        <a class="link" href="index.html">返回控制台</a>
+      </p>
+
+      <div class="card">
+        <div class="grid">
+          <div class="row">
+            <label>Figure ID</label>
+            <input id="figureIdInput" value="figure01" />
+          </div>
+          <div class="row">
+            <label>Broker URL（WebSocket）</label>
+            <input id="brokerUrlInput" value="ws://localhost:9002" />
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="btnConnect" type="button">连接</button>
+          <button class="btn btn-secondary" type="button" onclick="clearLog()">清空日志</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="kv"><span>连接</span><span id="connLabel">未连接</span></div>
+        <div class="kv"><span>检测</span><span id="detectBadge" class="badge">—</span></div>
+        <div class="kv"><span>人脸数</span><span id="nFace">–</span></div>
+        <div class="kv"><span>FER+ 主导</span><span id="domRaw" style="font-family: monospace">–</span></div>
+        <div class="kv"><span>应用情绪枚举</span><span id="appEmotion">–</span></div>
+        <div class="kv"><span>置信度</span><span id="confLbl">–</span></div>
+        <div class="kv"><span>价值分 0–100</span><span id="val100">–</span></div>
+        <div class="kv"><span>效价 / 唤醒</span><span id="va">–</span></div>
+        <div class="scores" id="scoresHost"></div>
+        <div class="explain" id="explainZh">尚未收到数据。</div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">最近消息</div>
+        <div class="log" id="miniLog"></div>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+    <script>
+      const $ = (id) => document.getElementById(id);
+
+      let client = null;
+
+      function load() {
+        try {
+          const s = JSON.parse(localStorage.getItem('aiFigureSettings') || '{}');
+          if (s.figureId) $('figureIdInput').value = s.figureId;
+          if (s.brokerUrl) $('brokerUrlInput').value = s.brokerUrl;
+        } catch (_) {}
+      }
+
+      function logLine(t) {
+        const el = $('miniLog');
+        const line = new Date().toISOString().substring(11, 19) + ' ' + t + '\n';
+        el.textContent = (el.textContent + line).slice(-4000);
+        el.scrollTop = el.scrollHeight;
+      }
+
+      function clearLog() {
+        $('miniLog').textContent = '';
+      }
+
+      function renderScores(scores) {
+        const host = $('scoresHost');
+        host.innerHTML = '';
+        if (!scores || typeof scores !== 'object') return;
+        const arr = Object.entries(scores).map(([k, v]) => [k, Number(v)]).sort((a, b) => b[1] - a[1]);
+        const max = Math.max(...arr.map((x) => x[1]), 1e-9);
+        for (const [k, v] of arr.slice(0, 10)) {
+          const pct = (v / max) * 100;
+          const d = document.createElement('div');
+          d.className = 'srow';
+          d.innerHTML = `
+            <span>${k}</span>
+            <div class="bar"><i style="width:${pct}%"></i></div>
+            <span>${(v * 100).toFixed(0)}%</span>`;
+          host.appendChild(d);
+        }
+      }
+
+      function applyFaceSimple(d) {
+        const on = !!d.face_detected;
+        const bd = $('detectBadge');
+        bd.className = 'badge ' + (on ? 'on' : '');
+        bd.textContent = on ? '已检测到人脸' : '无人脸或未入镜';
+        $('nFace').textContent = d.face_count != null ? d.face_count : '–';
+        $('domRaw').textContent = d.dominant_emotion || '–';
+        $('appEmotion').textContent = d.emotion || '–';
+        if (d.confidence != null) $('confLbl').textContent = (Number(d.confidence) * 100).toFixed(1) + '%';
+      }
+
+      function applyFaceFull(d) {
+        applyFaceSimple(d);
+        if (d.value_0_100 != null) $('val100').textContent = String(d.value_0_100);
+        if (d.valence_minus1_1 != null && d.arousal_0_1 != null) {
+          $('va').textContent = `${Number(d.valence_minus1_1).toFixed(2)} / ${Number(d.arousal_0_1).toFixed(2)}`;
+        }
+        $('explainZh').textContent = d.explanation_zh || '';
+        renderScores(d.emotion_scores);
+      }
+
+      $('btnConnect').onclick = () => {
+        if (client) {
+          try { client.end(true); } catch (e) {}
+          client = null;
+          $('connLabel').textContent = '已断开';
+          $('btnConnect').textContent = '连接';
+          return;
+        }
+        const figureId = $('figureIdInput').value.trim() || 'figure01';
+        const brokerUrl = $('brokerUrlInput').value.trim() || 'ws://localhost:9002';
+        const base = `figure/${figureId}`;
+        const cid = `face_ui_${Math.random().toString(16).slice(2, 10)}`;
+        client = mqtt.connect(brokerUrl, { clientId: cid, keepalive: 60, clean: true });
+        $('btnConnect').textContent = '断开';
+
+        client.on('connect', () => {
+          $('connLabel').textContent = '已连接 · ' + base;
+          client.subscribe(`${base}/#`);
+          logLine('SUB ' + base + '/#');
+        });
+        client.on('error', (e) => logLine('ERR ' + (e.message || e)));
+        client.on('close', () => {
+          $('connLabel').textContent = '断开';
+          $('btnConnect').textContent = '连接';
+        });
+
+        client.on('message', (topic, payload) => {
+          let d;
+          try { d = JSON.parse(payload.toString()); } catch { return; }
+          if (topic.endsWith('/emotion/value/face')) { logLine(topic); applyFaceFull(d); return; }
+          if (topic.endsWith('/emotion/face')) { logLine(topic); applyFaceSimple(d); return; }
+        });
+      };
+
+      load();
+    </script>
+  </body>
+</html>
+

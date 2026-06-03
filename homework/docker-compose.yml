@@ -1,0 +1,56 @@
+# AI Figure with Mosquitto
+version: '3.8'
+
+services:
+  # Mosquitto MQTT Broker
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: ai-figure-mqtt
+    ports:
+      - "1883:1883"      # MQTT TCP
+      - "9001:9001"      # MQTT WebSocket
+    volumes:
+      - ./Mosquitto/config:/mosquitto/config
+      - ./Mosquitto/data:/mosquitto/data
+      - ./Mosquitto/log:/mosquitto/log
+    # 注意：eclipse-mosquitto:2 镜像不支持通过环境变量设置用户名密码
+    # 需通过 Mosquitto/config/mosquitto.conf 和 mosquitto_passwd 工具配置认证
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mosquitto_sub", "-t", "$$SYS/#", "-C", "1", "-i", "healthcheck", "-W", "3"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # AI Figure Backend
+  backend:
+    build: .
+    container_name: ai-figure-backend
+    # 后端为纯 MQTT 服务，无需暴露 HTTP 端口
+    environment:
+      - MQTT_HOST=mosquitto
+      - MQTT_PORT=1883
+      - QWEN_API_KEY=${QWEN_API_KEY}
+      - DOUBAO_API_KEY=${DOUBAO_API_KEY}
+      - DOUBAO_MODEL=${DOUBAO_MODEL}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - MIC_ENABLED=false
+      - TTS_PLAY_AUDIO=false
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    restart: unless-stopped
+    # 后端为纯 MQTT 服务，无 HTTP 接口，使用进程存活检测
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys; sys.exit(0)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Mosquitto Configuration
+networks:
+  default:
+    name: ai-figure-network

@@ -1,0 +1,58 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Data
+data/ai_figure.db
+data/*.db
+data/audio/*.mp3
+data/audio/*.wav
+data/voices/*.json
+logs/
+data/models/
+*.onnx
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build
+dist/
+build/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Docker
+.dockerignore
+
+# Temporary
+*.tmp
+*.log
+
+# 本地杂项/误操作文件（勿提交）
+qc
+query
+test1

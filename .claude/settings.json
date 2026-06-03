@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:docs.litellm.ai)",
+      "Bash(curl -v -s --connect-timeout 10 -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/audio/transcriptions -H 'Authorization: Bearer sk-334ba847406e4883a805319e57c1452d' -F file=@/tmp/test_silence.wav -F model=sensevoice-v1)",
+      "Bash(curl -v --connect-timeout 10 \"https://dashscope.aliyuncs.com/compatible-mode/v1/audio/transcriptions\" -X POST -H \"Authorization: Bearer sk-334ba847406e4883a805319e57c1452d\" -F \"file=@/tmp/test_silence.wav\" -F \"model=sensevoice-v1\")",
+      "Read(//d/tmp/**)",
+      "Bash(curl -s -w '\\\\nHTTP_STATUS: %{http_code}\\\\n' --connect-timeout 10 -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/audio/transcriptions -H 'Authorization: Bearer sk-334ba847406e4883a805319e57c1452d' -F file=@test_silence.wav -F model=sensevoice-v1)",
+      "Bash(curl -s -w '\\\\nHTTP_STATUS: %{http_code}\\\\n' --connect-timeout 10 -X POST https://dashscope.aliyuncs.com/api/v1/services/audio/asr/recognition -H 'Authorization: Bearer sk-334ba847406e4883a805319e57c1452d' -H 'Content-Type: application/json' -d '{\"model\":\"sensevoice-v1\",\"input\":{\"file_urls\":[\"https://example.com/test.wav\"]},\"parameters\":{\"language_hints\":[\"zh\",\"en\"]}}')",
+      "Bash(base64 -w0 test_silence.wav)",
+      "Bash(curl -s -w '\\\\nHTTP_STATUS: %{http_code}\\\\n' --connect-timeout 10 -X POST https://dashscope.aliyuncs.com/api/v1/services/audio/asr/recognition -H 'Authorization: Bearer sk-334ba847406e4883a805319e57c1452d' -H 'Content-Type: application/json' -d '{\"model\":\"sensevoice-v1\",\"input\":{\"audio_data\":\"__TRACKED_VAR__\"},\"parameters\":{\"format\":\"wav\",\"sample_rate\":16000,\"language_hints\":[\"zh\",\"en\"]}}')",
+      "Bash(node -e ' *)",
+      "WebFetch(domain:xingyun3d.com)"
+    ]
+  }
+}
