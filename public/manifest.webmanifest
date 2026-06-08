@@ -1,0 +1,19 @@
+{
+  "name": "Emo Note",
+  "short_name": "Emo Note",
+  "description": "A cosmic memory and Moonbeat music companion.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#05050a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/images/moonbeat-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -82,6 +82,32 @@ interface SessionStore {
 }
 
 const DEV = process.env.NODE_ENV === 'development'
+const MAX_STORED_IMAGE_CHARS = 120_000
+const MAX_STORED_NOTES = 30
+const MAX_STORED_CONVERSATION_TURNS = 20
+
+function keepSmallImage(value?: string) {
+  if (!value || value.length > MAX_STORED_IMAGE_CHARS) return undefined
+  return value
+}
+
+function sanitizeNoteForStorage(note: MemoryNote): MemoryNote {
+  const conversation = note.conversation?.slice(-MAX_STORED_CONVERSATION_TURNS)
+
+  return {
+    ...note,
+    coverUrl: keepSmallImage(note.coverUrl),
+    imageUrl: keepSmallImage(note.imageUrl),
+    particleImageUrl: keepSmallImage(note.particleImageUrl),
+    conversation: conversation && conversation.length > 0 ? conversation : undefined,
+  }
+}
+
+function sanitizeNotesForStorage(notes: MemoryNote[]) {
+  return notes
+    .slice(-MAX_STORED_NOTES)
+    .map(sanitizeNoteForStorage)
+}
 
 export const useSessionStore = create<SessionStore>()(
   persist(
@@ -139,7 +165,7 @@ export const useSessionStore = create<SessionStore>()(
           console.log('[session] note saved')
           if (note.type === 'memory') console.log('[session] memory updated')
         }
-        set((s) => ({ memoryNotes: [...s.memoryNotes, note] }))
+        set((s) => ({ memoryNotes: [...s.memoryNotes, sanitizeNoteForStorage(note)] }))
       },
 
       saveMemorySession: () => {
@@ -175,7 +201,9 @@ export const useSessionStore = create<SessionStore>()(
           source: hasImage ? 'image-upload' : 'chat',
           coverUrl: s.currentCoverUrl && s.currentCoverUrl.length < 100_000
             ? s.currentCoverUrl : undefined,
-          particleImageUrl: s.currentParticleImageUrl || s.currentImageBase64 || s.currentCoverUrl || undefined,
+          particleImageUrl: keepSmallImage(s.currentParticleImageUrl)
+            || keepSmallImage(s.currentImageBase64)
+            || keepSmallImage(s.currentCoverUrl),
           tags: insight
             ? [insight.inferredEmotion, ...insight.moodTags].filter(Boolean)
             : undefined,
@@ -188,7 +216,7 @@ export const useSessionStore = create<SessionStore>()(
 
         if (DEV) console.log('[session] saveMemorySession: saved', note.id)
 
-        set((prev) => ({ memoryNotes: [...prev.memoryNotes, note] }))
+        set((prev) => ({ memoryNotes: [...prev.memoryNotes, sanitizeNoteForStorage(note)] }))
         return note
       },
 
@@ -236,8 +264,16 @@ export const useSessionStore = create<SessionStore>()(
       // Section
       // Section
       partialize: (s) => ({
-        memoryNotes: s.memoryNotes,
+        memoryNotes: sanitizeNotesForStorage(s.memoryNotes),
       }),
+      merge: (persisted, current) => {
+        const restored = persisted as Partial<SessionStore> | undefined
+        return {
+          ...current,
+          ...restored,
+          memoryNotes: sanitizeNotesForStorage(restored?.memoryNotes ?? []),
+        }
+      },
     },
   ),
 )

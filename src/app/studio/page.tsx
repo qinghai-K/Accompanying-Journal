@@ -5,7 +5,6 @@ import Link from 'next/link'
 import ImageDropzone from '@/components/upload/ImageDropzone'
 import SettingsPanel from '@/components/ui/SettingsPanel'
 import AiBubble from '@/components/ui/AiBubble'
-import DiaryCard from '@/components/ui/DiaryCard'
 import LanguageToggle from '@/components/ui/LanguageToggle'
 import VoiceBar from '@/components/voice/VoiceBar'
 import SaveButton from '@/components/ui/SaveButton'
@@ -67,7 +66,6 @@ export default function HomePage() {
         <div className="w-52">
           <ImageDropzone />
         </div>
-        <DiaryCard />
         <SettingsPanel />
       </aside>
 
