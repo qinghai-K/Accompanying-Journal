@@ -5,7 +5,11 @@ const DASHSCOPE_COMPATIBLE_URL =
   process.env.DASHSCOPE_COMPATIBLE_URL ?? 'https://dashscope.aliyuncs.com/compatible-mode/v1'
 const DEV = process.env.NODE_ENV === 'development'
 
-function transcribePrompt() {
+function transcribePrompt(lang: string) {
+  if (lang === 'zh') {
+    return 'Transcribe this audio accurately in Chinese. Output only the transcription text. If no speech is detected, output an empty string.'
+  }
+
   return 'Transcribe this audio accurately in English. Output only the transcription text. If no speech is detected, output an empty string.'
 }
 
@@ -17,6 +21,7 @@ export async function POST(req: NextRequest) {
   try {
     const formData = await req.formData()
     const audio = formData.get('audio') as Blob | null
+    const lang = formData.get('lang') === 'zh' ? 'zh' : 'en'
     if (!audio || audio.size === 0) {
       return NextResponse.json({ error: 'No audio provided' }, { status: 400 })
     }
@@ -38,7 +43,7 @@ export async function POST(req: NextRequest) {
           role: 'user',
           content: [
             { type: 'input_audio', input_audio: { data: dataUri, format: 'wav' } },
-            { type: 'text', text: transcribePrompt() },
+            { type: 'text', text: transcribePrompt(lang) },
           ],
         }],
       }),

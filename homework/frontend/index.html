@@ -1,0 +1,2196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+  (function() {
+    const session = sessionStorage.getItem('aiFigureSession');
+    if (!session) {
+      window.location.replace('login.html');
+      return;
+    }
+    window.currentUser = JSON.parse(session);
+    })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Figure Console — Asuka</title>
+    <style>
+      :root {
+        --bg: #0d0d12;
+        --bg-soft: #16161d;
+        --bg-card: rgba(26, 26, 36, 0.85);
+        --text: #f0f0f5;
+        --muted: #8888a0;
+        --border: rgba(255, 255, 255, 0.08);
+        --accent-red: #ff4757;
+        --accent-red-glow: rgba(255, 71, 87, 0.4);
+        --accent-yellow: #ffd93d;
+        --accent-blue: #5352ed;
+        --accent-green: #2ed573;
+        --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        --radius: 16px;
+        --radius-sm: 10px;
+      }
+
+      [data-theme="light"] {
+        --bg: #f5f7fa;
+        --bg-soft: #ffffff;
+        --bg-card: rgba(255, 255, 255, 0.9);
+        --text: #1a1a2e;
+        --muted: #6b7280;
+        --border: rgba(0, 0, 0, 0.1);
+        --accent-red: #ef4444;
+        --accent-red-glow: rgba(239, 68, 68, 0.3);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+        transition: background 0.3s, color 0.3s;
+      }
+
+      /* 背景动画 */
+      .bg-animation {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .bg-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.3;
+        animation: float 20s ease-in-out infinite;
+      }
+
+      .bg-orb-1 {
+        width: 400px;
+        height: 400px;
+        background: var(--accent-red);
+        top: -100px;
+        left: -100px;
+        animation-delay: 0s;
+      }
+
+      .bg-orb-2 {
+        width: 300px;
+        height: 300px;
+        background: var(--accent-yellow);
+        top: 50%;
+        right: -50px;
+        animation-delay: -7s;
+      }
+
+      .bg-orb-3 {
+        width: 350px;
+        height: 350px;
+        background: var(--accent-blue);
+        bottom: -100px;
+        left: 30%;
+        animation-delay: -14s;
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        25% { transform: translate(30px, -30px) scale(1.05); }
+        50% { transform: translate(-20px, 20px) scale(0.95); }
+        75% { transform: translate(20px, 30px) scale(1.02); }
+      }
+
+      /* 主容器 */
+      .container {
+        position: relative;
+        z-index: 1;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 24px;
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 24px;
+        min-height: 100vh;
+      }
+
+      @media (max-width: 1200px) {
+        .container {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* 卡片样式 */
+      .card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 24px;
+        backdrop-filter: blur(20px);
+      }
+
+      .card-title {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .card-title::before {
+        content: '';
+        width: 4px;
+        height: 4px;
+        background: var(--accent-red);
+        border-radius: 50%;
+      }
+
+      /* 头部 */
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .logo-icon {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(135deg, var(--accent-red), var(--accent-yellow));
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        box-shadow: 0 4px 20px var(--accent-red-glow);
+      }
+
+      .logo-text h1 {
+        font-size: 20px;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--text), var(--muted));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .logo-text p {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .header-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .icon-btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--bg-card);
+        color: var(--text);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        transition: all 0.2s;
+      }
+
+      .icon-btn:hover {
+        border-color: var(--accent-red);
+        box-shadow: 0 0 20px var(--accent-red-glow);
+      }
+
+      .icon-btn.active {
+        background: var(--accent-red);
+        border-color: var(--accent-red);
+      }
+
+      /* 主面板 */
+      .main-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      /* AI 角色展示区 */
+      .character-section {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 24px;
+        align-items: center;
+      }
+
+      .character-avatar {
+        width: 120px;
+        height: 120px;
+        background: linear-gradient(135deg, var(--accent-red), var(--accent-yellow));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 64px;
+        box-shadow: 0 8px 32px var(--accent-red-glow);
+        position: relative;
+        transition: all 0.3s;
+      }
+
+      .character-avatar::after {
+        content: '';
+        position: absolute;
+        inset: -4px;
+        border-radius: 50%;
+        border: 2px dashed var(--accent-yellow);
+        animation: spin 20s linear infinite;
+        opacity: 0.5;
+      }
+
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+
+      .character-avatar.speaking {
+        animation: speak 0.3s ease-in-out infinite alternate;
+      }
+
+      @keyframes speak {
+        to { transform: scale(1.05); }
+      }
+
+      .character-avatar.listening::before {
+        content: '';
+        position: absolute;
+        inset: -10px;
+        border-radius: 50%;
+        border: 3px solid var(--accent-green);
+        animation: pulse-ring 1s ease-out infinite;
+      }
+
+      @keyframes pulse-ring {
+        0% { transform: scale(1); opacity: 1; }
+        100% { transform: scale(1.3); opacity: 0; }
+      }
+
+      .character-info {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .character-name {
+        font-size: 24px;
+        font-weight: 700;
+      }
+
+      .character-status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--muted);
+      }
+
+      .status-dot.online {
+        background: var(--accent-green);
+        box-shadow: 0 0 10px rgba(46, 213, 115, 0.5);
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+      }
+
+      .emotion-bar {
+        display: flex;
+        gap: 4px;
+        align-items: center;
+      }
+
+      .emotion-item {
+        padding: 4px 10px;
+        background: var(--bg-soft);
+        border-radius: 20px;
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .emotion-item.active {
+        background: var(--accent-red);
+        color: white;
+      }
+
+      /* 连接控制 */
+      .control-section {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .btn {
+        padding: 12px 24px;
+        border-radius: var(--radius-sm);
+        border: none;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent-red), #ff6b81);
+        color: white;
+        box-shadow: 0 4px 20px var(--accent-red-glow);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 28px var(--accent-red-glow);
+      }
+
+      .btn-primary:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .btn-danger {
+        background: linear-gradient(135deg, #ef4444, #dc2626);
+        color: white;
+      }
+
+      .btn-secondary {
+        background: var(--bg-soft);
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--accent-blue);
+      }
+
+      .btn-icon {
+        padding: 12px;
+      }
+
+      /* 状态栏 */
+      .status-bar {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+      }
+
+      .status-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        background: var(--bg-soft);
+        border-radius: 20px;
+        font-size: 13px;
+      }
+
+      /* 波形动画 */
+      .waveform {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        height: 24px;
+      }
+
+      .waveform-bar {
+        width: 3px;
+        background: var(--accent-red);
+        border-radius: 2px;
+        animation: wave 0.8s ease-in-out infinite;
+      }
+
+      .waveform-bar:nth-child(1) { animation-delay: 0s; height: 8px; }
+      .waveform-bar:nth-child(2) { animation-delay: 0.1s; height: 12px; }
+      .waveform-bar:nth-child(3) { animation-delay: 0.2s; height: 16px; }
+      .waveform-bar:nth-child(4) { animation-delay: 0.3s; height: 12px; }
+      .waveform-bar:nth-child(5) { animation-delay: 0.4s; height: 8px; }
+
+      @keyframes wave {
+        0%, 100% { height: 8px; }
+        50% { height: 20px; }
+      }
+
+      .waveform.listening .waveform-bar {
+        animation-duration: 0.4s;
+        background: var(--accent-green);
+      }
+
+      .waveform.speaking .waveform-bar {
+        animation-duration: 0.2s;
+        background: var(--accent-yellow);
+      }
+
+      .waveform.idle .waveform-bar {
+        animation: none;
+        height: 4px;
+        background: var(--muted);
+      }
+
+      /* 对话区域 */
+      .chat-section {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 400px;
+      }
+
+      .chat-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+
+      .chat-messages {
+        flex: 1;
+        overflow-y: auto;
+        padding: 16px;
+        background: var(--bg-soft);
+        border-radius: var(--radius);
+        margin-bottom: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        max-height: 50vh;
+      }
+
+      .message {
+        max-width: 85%;
+        padding: 12px 16px;
+        border-radius: 16px;
+        font-size: 14px;
+        line-height: 1.5;
+        animation: slideIn 0.3s ease;
+        position: relative;
+      }
+
+      @keyframes slideIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .message.user {
+        align-self: flex-end;
+        background: var(--accent-blue);
+        color: white;
+        border-bottom-right-radius: 4px;
+      }
+
+      .message.ai {
+        align-self: flex-start;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-bottom-left-radius: 4px;
+      }
+
+      .message .sender {
+        font-size: 11px;
+        font-weight: 600;
+        margin-bottom: 4px;
+        opacity: 0.7;
+      }
+
+      .message.ai .sender { color: var(--accent-red); }
+      .message.user .sender { color: rgba(255,255,255,0.7); }
+
+      .message .time {
+        font-size: 10px;
+        opacity: 0.5;
+        margin-top: 4px;
+      }
+
+      .message-typing {
+        display: flex;
+        gap: 4px;
+        padding: 8px 0;
+      }
+
+      .typing-dot {
+        width: 6px;
+        height: 6px;
+        background: var(--muted);
+        border-radius: 50%;
+        animation: typing 1s ease-in-out infinite;
+      }
+
+      .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+      .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+      @keyframes typing {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-4px); }
+      }
+
+      /* 输入区域 */
+      .input-section {
+        display: flex;
+        gap: 12px;
+        align-items: flex-end;
+      }
+
+      .input-wrapper {
+        flex: 1;
+        position: relative;
+      }
+
+      .input-field {
+        width: 100%;
+        padding: 14px 18px;
+        background: var(--bg-soft);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        color: var(--text);
+        font-size: 14px;
+        resize: none;
+        min-height: 50px;
+        max-height: 120px;
+        transition: border-color 0.2s;
+      }
+
+      .input-field:focus {
+        outline: none;
+        border-color: var(--accent-red);
+      }
+
+      .input-field::placeholder { color: var(--muted); }
+
+      .send-btn {
+        width: 50px;
+        height: 50px;
+        border-radius: var(--radius);
+        background: linear-gradient(135deg, var(--accent-red), #ff6b81);
+        border: none;
+        color: white;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        transition: all 0.2s;
+      }
+
+      .send-btn:hover { transform: scale(1.05); box-shadow: 0 4px 20px var(--accent-red-glow); }
+      .send-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+      .mic-btn {
+        width: 50px;
+        height: 50px;
+        border-radius: var(--radius);
+        background: var(--bg-soft);
+        border: 1px solid var(--border);
+        color: var(--text);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        transition: all 0.2s;
+      }
+
+      .mic-btn:hover { border-color: var(--accent-red); }
+      .mic-btn.recording {
+        background: var(--accent-red);
+        border-color: var(--accent-red);
+        animation: pulse 1s ease-in-out infinite;
+      }
+
+      /* 快捷短语 */
+      .quick-phrases {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .quick-phrase {
+        padding: 8px 14px;
+        background: var(--bg-soft);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        font-size: 12px;
+        color: var(--text);
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .quick-phrase:hover {
+        background: var(--accent-red);
+        border-color: var(--accent-red);
+        color: white;
+      }
+
+      /* 侧边栏 */
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      /* 情绪面板 */
+      .emotion-panel {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .emotion-card {
+        padding: 16px;
+        background: var(--bg-soft);
+        border-radius: var(--radius-sm);
+        text-align: center;
+        transition: all 0.2s;
+        cursor: pointer;
+        border: 2px solid transparent;
+      }
+
+      .emotion-card:hover { border-color: var(--border); }
+      .emotion-card.active {
+        border-color: var(--accent-red);
+        box-shadow: 0 0 20px var(--accent-red-glow);
+      }
+
+      .emotion-emoji { font-size: 28px; margin-bottom: 8px; }
+      .emotion-label { font-size: 11px; color: var(--muted); }
+      .emotion-value { font-size: 13px; font-weight: 600; margin-top: 4px; }
+
+      /* 情绪历史 */
+      .emotion-history {
+        height: 60px;
+        display: flex;
+        align-items: flex-end;
+        gap: 4px;
+        padding: 8px;
+        background: var(--bg-soft);
+        border-radius: var(--radius-sm);
+        margin-top: 12px;
+      }
+
+      .emotion-bar-item {
+        flex: 1;
+        background: var(--accent-red);
+        border-radius: 2px;
+        min-height: 4px;
+        transition: height 0.3s;
+      }
+
+      /* 配置面板 */
+      .config-grid {
+        display: grid;
+        gap: 12px;
+      }
+
+      .config-item {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .config-label { font-size: 12px; color: var(--muted); }
+
+      .config-input {
+        padding: 10px 12px;
+        background: var(--bg-soft);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        color: var(--text);
+        font-size: 13px;
+      }
+
+      .config-input:focus { outline: none; border-color: var(--accent-blue); }
+
+      /* 开关 */
+      .toggle-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .toggle-row:last-child { border-bottom: none; }
+      .toggle-label { font-size: 14px; }
+
+      .toggle {
+        width: 44px;
+        height: 24px;
+        background: var(--bg-soft);
+        border-radius: 12px;
+        position: relative;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .toggle.active { background: var(--accent-red); }
+
+      .toggle::after {
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: white;
+        border-radius: 50%;
+        top: 2px;
+        left: 2px;
+        transition: transform 0.2s;
+      }
+
+      .toggle.active::after { transform: translateX(20px); }
+
+      /* 日志面板 */
+      .log-panel {
+        font-family: 'SF Mono', 'Fira Code', monospace;
+        font-size: 10px;
+        line-height: 1.6;
+        background: #0a0a0f;
+        border-radius: var(--radius);
+        padding: 12px;
+        max-height: 180px;
+        overflow-y: auto;
+        white-space: pre-wrap;
+        word-break: break-all;
+      }
+
+      .log-entry { padding: 2px 0; opacity: 0; animation: fadeIn 0.3s forwards; }
+      @keyframes fadeIn { to { opacity: 1; } }
+      .log-time { color: var(--muted); }
+      .log-topic { color: var(--accent-blue); }
+      .log-data { color: var(--accent-green); }
+      .log-error { color: var(--accent-red); }
+
+      /* 通知 */
+      .notification {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        padding: 16px 24px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        z-index: 1000;
+        transform: translateX(120%);
+        transition: transform 0.3s ease;
+      }
+
+      .notification.show { transform: translateX(0); }
+      .notification-icon { font-size: 24px; }
+      .notification-content { font-size: 14px; }
+
+      /* 滚动条 */
+      ::-webkit-scrollbar { width: 6px; height: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+      ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+      /* 空状态 */
+      .empty-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        color: var(--muted);
+        text-align: center;
+        padding: 40px;
+      }
+
+      .empty-state-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.5; }
+      .empty-state-text { font-size: 14px; max-width: 280px; }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%) translateY(100px);
+        padding: 12px 24px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        font-size: 14px;
+        z-index: 1000;
+        opacity: 0;
+        transition: all 0.3s ease;
+      }
+
+      .toast.show {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+      }
+
+      /* Direct messages (peer, MQTT — no server relay) */
+      .dm-panel {
+        max-height: 200px;
+        overflow-y: auto;
+        background: var(--bg-soft);
+        border-radius: var(--radius-sm);
+        padding: 10px;
+        font-size: 12px;
+        margin-top: 10px;
+        border: 1px solid var(--border);
+      }
+      .dm-row {
+        margin-bottom: 8px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        line-height: 1.45;
+      }
+      .dm-row.in {
+        background: rgba(83, 82, 237, 0.15);
+        border-left: 3px solid var(--accent-blue);
+      }
+      .dm-row.out {
+        background: rgba(255, 71, 87, 0.12);
+        border-left: 3px solid var(--accent-red);
+      }
+      .dm-meta { font-size: 10px; color: var(--muted); margin-bottom: 4px; }
+      .dm-text { color: var(--text); word-break: break-word; }
+      .dm-hint { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+
+      /* Face recognition panel */
+      .face-preview-wrap {
+        position: relative;
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        background: #0a0a0f;
+        border: 1px solid var(--border);
+        aspect-ratio: 4/3;
+        max-height: 200px;
+      }
+      .face-preview-wrap video,
+      .face-preview-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: #0a0a0f;
+      }
+      .face-preview-wrap video {
+        transform: scaleX(-1);
+      }
+      .face-preview-wrap .face-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+        font-size: 12px;
+        text-align: center;
+        padding: 12px;
+        background: rgba(10, 10, 15, 0.75);
+      }
+      .face-stats { font-size: 12px; margin-top: 10px; }
+      .face-stat-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .face-stat-row:last-child { border-bottom: none; }
+      .face-badge {
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        background: rgba(136, 136, 160, 0.2);
+        color: var(--muted);
+      }
+      .face-badge.on { background: rgba(46, 213, 115, 0.2); color: var(--accent-green); }
+      .face-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+      .face-actions .btn { padding: 8px 14px; font-size: 12px; }
+      #faceValueLbl.value-pulse { color: var(--accent-green); transition: color 0.15s; }
+    </style>
+  </head>
+  <body>
+    <!-- 背景动画 -->
+    <div class="bg-animation">
+      <div class="bg-orb bg-orb-1"></div>
+      <div class="bg-orb bg-orb-2"></div>
+      <div class="bg-orb bg-orb-3"></div>
+    </div>
+
+    <!-- Desktop notification -->
+    <div id="notification" class="notification">
+      <span class="notification-icon">💬</span>
+      <span class="notification-content">New message</span>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <div class="container">
+      <!-- 左侧主面板 -->
+      <div class="main-panel">
+        <!-- 头部 -->
+        <header class="header">
+          <div class="logo">
+            <div class="logo-icon">🎀</div>
+            <div class="logo-text">
+              <h1>Asuka · AI Figure Console</h1>
+              <p>Web UI for MQTT, chat, and emotion</p>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span id="userBadge" style="font-size:12px;color:var(--muted);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+            <div class="header-actions">
+              <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+              <button class="icon-btn" onclick="showHistory()" title="Chat history">📜</button>
+              <button class="icon-btn" onclick="exportSettings()" title="Export settings">💾</button>
+              <button class="icon-btn" onclick="importSettings()" title="Import settings">📂</button>
+              <button class="icon-btn" onclick="openFaceDashboard()" title="Camera face dashboard (new tab)">📷</button>
+              <button class="icon-btn" onclick="logout()" title="Sign out">🚪</button>
+            </div>
+          </div>
+        </header>
+
+        <!-- AI 角色展示 -->
+        <div class="card">
+          <div class="character-section">
+            <div id="characterAvatar" class="character-avatar">😊</div>
+            <div class="character-info">
+              <div class="character-name">明日香 (Asuka)</div>
+              <div class="character-status">
+                <span class="status-dot" id="connDot"></span>
+                <span id="connStatus">Disconnected</span>
+              </div>
+              <div class="emotion-bar">
+                <div class="emotion-item active" id="stateLabel">
+                  <span>🎀</span>
+                  <span>Idle</span>
+                </div>
+                <div class="emotion-item" id="emotionLabel">
+                  <span>😊</span>
+                  <span>Calm</span>
+                </div>
+              </div>
+              <div class="control-section">
+                <button id="btnConnect" class="btn btn-primary" onclick="toggleConnection()">
+                  <span id="connectIcon">▶</span>
+                  <span id="connectText">Connect</span>
+                </button>
+                <button id="btnInterrupt" class="btn btn-danger" onclick="interruptSpeaking()" disabled>
+                  ⏹ Interrupt
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="status-bar">
+            <div class="status-item">
+              <span>Subscribe:</span>
+              <span id="baseTopic" style="font-family: monospace;">-</span>
+            </div>
+            <div class="status-item">
+              <span>State:</span>
+              <div id="stateWaveform" class="waveform idle">
+                <div class="waveform-bar"></div>
+                <div class="waveform-bar"></div>
+                <div class="waveform-bar"></div>
+                <div class="waveform-bar"></div>
+                <div class="waveform-bar"></div>
+              </div>
+              <span id="aiStateText">Idle</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 对话区域 -->
+        <div class="card chat-section">
+          <div class="chat-header">
+            <div class="card-title" style="margin-bottom: 0;">Live chat</div>
+            <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;" onclick="clearChat()">
+              🗑️ Clear
+            </button>
+          </div>
+          <div id="chatMessages" class="chat-messages">
+            <div class="empty-state">
+              <div class="empty-state-icon">💬</div>
+              <div class="empty-state-text">Connect to the broker to start chatting.<br />Type a message or wait for the AI to reply.</div>
+            </div>
+          </div>
+
+          <!-- Quick phrases -->
+          <div class="quick-phrases" id="quickPhrases">
+            <button class="quick-phrase" onclick="sendQuickPhrase('Hi Asuka!')">👋 Hi</button>
+            <button class="quick-phrase" onclick="sendQuickPhrase('How are you feeling today?')">❓ Mood</button>
+            <button class="quick-phrase" onclick="sendQuickPhrase('Tell me a joke.')">😄 Joke</button>
+            <button class="quick-phrase" onclick="sendQuickPhrase('Do you like me?')">💕 Like</button>
+            <button class="quick-phrase" onclick="sendQuickPhrase('You are amazing!')">⭐ Praise</button>
+            <button class="quick-phrase" onclick="sendQuickPhrase('Sing a song for me.')">🎵 Sing</button>
+          </div>
+
+          <div class="input-section" style="margin-top: 16px;">
+            <div class="input-wrapper">
+              <textarea 
+                id="messageInput" 
+                class="input-field" 
+                placeholder="Message… (Enter to send, Shift+Enter for newline)"
+                rows="1"
+              ></textarea>
+            </div>
+            <button id="micBtn" class="mic-btn" onclick="toggleMic()">🎤</button>
+            <button id="sendBtn" class="send-btn" onclick="sendMessage()" disabled>➤</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧边栏 -->
+      <div class="sidebar">
+        <div class="card">
+          <div class="card-title">Emotion from photo</div>
+          <p class="dm-hint" style="margin:0 0 10px;">Upload a photo (JPEG/PNG). Uses <strong>DeepFace</strong> emotion model on the server (first run may download weights).</p>
+          <input type="file" id="facePhotoInput" accept="image/jpeg,image/png,image/webp,image/*" hidden />
+          <div class="face-preview-wrap">
+            <img id="facePhotoPreview" alt="Preview" style="display:none;" />
+            <div id="facePreviewPlaceholder" class="face-overlay">Choose a photo to preview</div>
+          </div>
+          <div class="face-actions">
+            <button type="button" class="btn btn-secondary" id="btnFacePick" onclick="pickFacePhoto()">Choose photo</button>
+            <button type="button" class="btn btn-primary" id="btnFaceAnalyze" onclick="analyzeFacePhoto()" disabled>Analyze</button>
+          </div>
+          <div class="face-stats">
+            <div class="face-stat-row"><span>Service</span><span id="faceServiceBadge" class="face-badge on">Ready</span></div>
+            <div class="face-stat-row"><span>Face detected</span><span id="faceDetectLbl">—</span></div>
+            <div class="face-stat-row"><span>Expression</span><span id="faceDominantLbl">—</span></div>
+            <div class="face-stat-row"><span>Mood</span><span id="faceMoodLbl">—</span></div>
+            <div class="face-stat-row"><span>Value (0–100)</span><span id="faceValueLbl">—</span></div>
+            <div class="face-stat-row"><span>Confidence</span><span id="faceConfLbl">—</span></div>
+          </div>
+          <p id="faceExplainLbl" class="dm-hint" style="margin-top:8px;">Select a photo, then Analyze.</p>
+        </div>
+        <!-- 情绪面板 -->
+        <div class="card">
+          <div class="card-title">Mood</div>
+          <div class="emotion-panel">
+            <div class="emotion-card active">
+              <div class="emotion-emoji" id="aiEmoji">😊</div>
+              <div class="emotion-label">AI emotion</div>
+              <div class="emotion-value" id="aiEmotion">Calm</div>
+            </div>
+            <div class="emotion-card">
+              <div class="emotion-emoji" id="userEmoji">😎</div>
+              <div class="emotion-label">Your emotion</div>
+              <div class="emotion-value" id="userEmotion">-</div>
+            </div>
+            <div class="emotion-card">
+              <div class="emotion-emoji" id="exprEmoji">😌</div>
+              <div class="emotion-label">Expression</div>
+              <div class="emotion-value" id="aiExpression">Neutral</div>
+            </div>
+            <div class="emotion-card">
+              <div class="emotion-emoji">🎤</div>
+              <div class="emotion-label">Speaking</div>
+              <div class="emotion-value" id="speakingState">Idle</div>
+            </div>
+          </div>
+          
+          <!-- 情绪历史 -->
+          <div class="emotion-history" id="emotionHistory">
+            <!-- 动态生成 -->
+          </div>
+        </div>
+
+        <!-- 设置面板 -->
+        <div class="card">
+          <div class="card-title">Settings</div>
+          
+          <div class="toggle-row">
+            <span class="toggle-label">Share my emotion (room)</span>
+            <div id="shareEmotionToggle" class="toggle" onclick="toggleShareEmotion()"></div>
+          </div>
+          
+          <div class="toggle-row">
+            <span class="toggle-label">Auto-reconnect</span>
+            <div id="autoReconnectToggle" class="toggle active" onclick="toggleAutoReconnect()"></div>
+          </div>
+
+          <div class="toggle-row">
+            <span class="toggle-label">Desktop notifications</span>
+            <div id="notificationsToggle" class="toggle active" onclick="toggleNotifications()"></div>
+          </div>
+
+          <div class="toggle-row">
+            <span class="toggle-label">Sound</span>
+            <div id="soundToggle" class="toggle" onclick="toggleSound()"></div>
+          </div>
+
+          <div class="config-grid" style="margin-top: 16px;">
+            <div class="config-item">
+              <label class="config-label">Figure ID</label>
+              <input type="text" id="figureIdInput" class="config-input" value="figure01">
+            </div>
+            <div class="config-item">
+              <label class="config-label">Broker URL</label>
+              <input type="text" id="brokerUrlInput" class="config-input" value="ws://localhost:9002">
+            </div>
+          </div>
+        </div>
+
+        <!-- Direct messages (peer-to-peer over MQTT; prototype — no auth) -->
+        <div class="card">
+          <div class="card-title">Direct messages</div>
+          <p class="dm-hint">
+            Same broker &amp; Figure ID as your peer. Recipient uses their login <strong>User ID</strong>.
+            Topic: <code style="font-size:10px;">figure/&lt;id&gt;/dm/direct/&lt;recipient&gt;</code>
+          </p>
+          <div class="config-grid" style="margin-top: 10px;">
+            <div class="config-item">
+              <label class="config-label">Recipient User ID</label>
+              <input type="text" id="dmRecipientId" class="config-input" placeholder="e.g. bob" autocomplete="off" />
+            </div>
+            <div class="config-item">
+              <label class="config-label">Message</label>
+              <textarea id="dmInput" class="input-field" rows="2" placeholder="Private text…" style="min-height: 44px;"></textarea>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" style="width:100%;margin-top:10px;padding:10px;" id="dmSendBtn" onclick="sendDirectMessage()" disabled>Send DM</button>
+          <div id="dmPanel" class="dm-panel">
+            <div class="dm-hint" style="margin:0;">Inbox appears here after you connect.</div>
+          </div>
+        </div>
+
+        <!-- MQTT 日志 -->
+        <div class="card">
+          <div class="card-title">
+            MQTT log
+            <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 11px; margin-left: auto;" onclick="clearLog()">Clear</button>
+          </div>
+          <div id="mqttLog" class="log-panel">
+            <div class="log-entry"><span class="log-time">[Waiting for connection…]</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 隐藏的文件输入 -->
+    <input type="file" id="importFileInput" accept=".json" style="display: none;" onchange="handleImport(event)">
+
+    <script src="https://unpkg.com/mqtt@4.3.7/dist/mqtt.min.js"></script>
+    <script>
+      // ==================== 状态管理 ====================
+      const state = {
+        client: null,
+        connected: false,
+        figureId: 'figure01',
+        brokerUrl: 'ws://localhost:9002',
+        shareEmotion: false,
+        autoReconnect: true,
+        notifications: true,
+        sound: false,
+        messages: [],
+        aiEmotion: 'NEUTRAL',
+        userEmotion: null,
+        aiExpression: 'neutral',
+        speakingState: 'idle',
+        emotionHistory: [],
+        isRecording: false,
+        recognition: null,
+        isSpeaking: false
+      };
+
+      /** Set by login.html → sessionStorage `aiFigureSession` */
+      let sessionUser = null;
+
+      const faceState = {
+        photoDataUrl: null,
+        photoFile: null,
+        analyzing: false,
+        lastValue: null,
+      };
+
+      // ==================== 初始化 ====================
+      function init() {
+        const raw = sessionStorage.getItem('aiFigureSession');
+        if (!raw) {
+          location.replace('login.html');
+          return;
+        }
+        try {
+          sessionUser = JSON.parse(raw);
+        } catch {
+          location.replace('login.html');
+          return;
+        }
+        const badge = $('userBadge');
+        if (badge) {
+          badge.textContent = sessionUser.displayName || sessionUser.userId || '';
+        }
+        loadSettings();
+        initEmotionHistory();
+        initSpeechRecognition();
+        applyTheme();
+        $('baseTopic').textContent = baseTopic();
+      }
+
+      function logout() {
+        sessionStorage.removeItem('aiFigureSession');
+        location.href = 'login.html';
+      }
+
+      // ==================== 工具函数 ====================
+      const $ = (id) => document.getElementById(id);
+
+      function nowIso() {
+        return new Date().toISOString().replace('T', ' ').substring(0, 19);
+      }
+
+      function baseTopic() { return `figure/${state.figureId}`; }
+
+      /** MQTT user-id segment for /dm/direct/{id} (match login.html rules). */
+      function slugDmUserId(raw) {
+        return (raw || '').trim().toLowerCase().replace(/[^a-z0-9_-]+/g, '_').replace(/^_|_$/g, '').slice(0, 48);
+      }
+
+      function safeJson(payload) {
+        try { return JSON.parse(payload.toString()); }
+        catch { return null; }
+      }
+
+      // ==================== 主题 ====================
+      function toggleTheme() {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        document.documentElement.setAttribute('data-theme', isLight ? '' : 'light');
+        $('themeToggle').textContent = isLight ? '🌙' : '☀️';
+        localStorage.setItem('theme', isLight ? 'dark' : 'light');
+      }
+
+      function openFaceDashboard() {
+        const u = new URL('face_recognition.html', window.location.href);
+        window.open(u.href, '_blank', 'noopener');
+      }
+
+      function applyTheme() {
+        const theme = localStorage.getItem('theme') || 'dark';
+        if (theme === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+          $('themeToggle').textContent = '☀️';
+        }
+      }
+
+      // ==================== 设置管理 ====================
+      function loadSettings() {
+        const saved = localStorage.getItem('aiFigureSettings');
+        if (saved) {
+          const settings = JSON.parse(saved);
+          Object.assign(state, settings);
+          
+          $('figureIdInput').value = state.figureId;
+          $('brokerUrlInput').value = state.brokerUrl;
+          $('shareEmotionToggle').classList.toggle('active', state.shareEmotion);
+          $('autoReconnectToggle').classList.toggle('active', state.autoReconnect);
+          $('notificationsToggle').classList.toggle('active', state.notifications);
+          $('soundToggle').classList.toggle('active', state.sound);
+        }
+      }
+
+      function saveSettings() {
+        const settings = {
+          figureId: $('figureIdInput').value || 'figure01',
+          brokerUrl: $('brokerUrlInput').value || 'ws://localhost:9002',
+          shareEmotion: state.shareEmotion,
+          autoReconnect: state.autoReconnect,
+          notifications: state.notifications,
+          sound: state.sound
+        };
+        localStorage.setItem('aiFigureSettings', JSON.stringify(settings));
+      }
+
+      function exportSettings() {
+        saveSettings();
+        const settings = localStorage.getItem('aiFigureSettings');
+        const blob = new Blob([settings], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `aifigure_settings_${nowIso().replace(/[: ]/g, '-')}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('配置已导出');
+      }
+
+      function importSettings() {
+        $('importFileInput').click();
+      }
+
+      function handleImport(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const settings = JSON.parse(e.target.result);
+            localStorage.setItem('aiFigureSettings', JSON.stringify(settings));
+            loadSettings();
+            showToast('配置已导入，重启连接生效');
+          } catch {
+            showToast('导入失败：文件格式错误');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      // ==================== UI 更新 ====================
+      function updateConnectionUI(connected) {
+        state.connected = connected;
+        const btn = $('btnConnect');
+        const connDot = $('connDot');
+        const sendBtn = $('sendBtn');
+        const interruptBtn = $('btnInterrupt');
+        const dmSend = $('dmSendBtn');
+
+        if (connected) {
+          btn.innerHTML = '<span>■</span><span>Disconnect</span>';
+          connDot.className = 'status-dot online';
+          $('connStatus').textContent = 'Connected';
+          sendBtn.disabled = false;
+          interruptBtn.disabled = false;
+          if (dmSend) dmSend.disabled = false;
+        } else {
+          btn.innerHTML = '<span>▶</span><span>Connect</span>';
+          connDot.className = 'status-dot';
+          $('connStatus').textContent = 'Disconnected';
+          sendBtn.disabled = true;
+          interruptBtn.disabled = true;
+          if (dmSend) dmSend.disabled = true;
+        }
+      }
+
+      function setFaceServiceBadge(running) {
+        const el = $('faceServiceBadge');
+        if (!el) return;
+        el.textContent = running ? 'Ready' : 'Off';
+        el.className = 'face-badge' + (running ? ' on' : '');
+      }
+
+      const expressionEmojiEn = {
+        'Big smile': '😆', 'Happy': '😊', 'Slight smile': '🙂', 'Neutral': '😐',
+        'Surprised': '😲', 'Angry': '😠', 'Sad': '😢', 'Fearful': '😨', 'Disgusted': '🤢',
+      };
+
+      function setFaceValueDisplay(value) {
+        if (value == null || value === undefined) return;
+        const n = Number(value);
+        if (Number.isNaN(n)) return;
+        const el = $('faceValueLbl');
+        if (!el) return;
+        if (faceState.lastValue !== n) {
+          el.classList.remove('value-pulse');
+          void el.offsetWidth;
+          el.classList.add('value-pulse');
+        }
+        faceState.lastValue = n;
+        el.textContent = String(n);
+      }
+
+      function applyFacePanelFromMqtt(data, full) {
+        if (!data) return;
+        const detected = !!data.face_detected;
+        $('faceDetectLbl').textContent = detected ? 'Yes' : 'No';
+        const expr = data.expression_en || data.expression_zh || data.mood_en || data.mood_zh || '';
+        if (expr) {
+          $('faceDominantLbl').textContent = expr;
+          $('faceMoodLbl').textContent = expr;
+          $('userEmotion').textContent = expr;
+          $('userEmoji').textContent = expressionEmojiEn[expr] || '😐';
+        } else {
+          if (data.dominant_emotion) $('faceDominantLbl').textContent = data.dominant_emotion;
+          if (data.emotion) $('faceMoodLbl').textContent = data.emotion;
+          if (data.emotion) updateEmotionUI(data.emotion, 'user');
+        }
+        if (data.confidence != null) $('faceConfLbl').textContent = (Number(data.confidence) * 100).toFixed(1) + '%';
+        // Always refresh Value when present (MQTT /emotion/face used to omit it unless full=true)
+        if (data.value_0_100 != null && data.value_0_100 !== undefined) {
+          setFaceValueDisplay(data.value_0_100);
+        }
+        const expl = data.explanation_en || data.explanation_zh || '';
+        if (expl) {
+          const modelTag = data.emotion_model ? `[${data.emotion_model}] ` : '';
+          if (expr && data.value_0_100 != null) {
+            $('faceExplainLbl').textContent = `${modelTag}${expr} · score ${data.value_0_100} · ${expl}`;
+          } else {
+            $('faceExplainLbl').textContent = expl;
+          }
+        }
+        if (data.model_ready === false) {
+          $('faceExplainLbl').textContent =
+            'FER+ model not loaded. Run scripts\\download_fer_model.py then restart the backend.';
+        }
+      }
+
+      function pickFacePhoto() {
+        const input = $('facePhotoInput');
+        if (input) input.click();
+      }
+
+      function onFacePhotoSelected(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('Please choose an image file');
+          return;
+        }
+        faceState.photoFile = file;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          faceState.photoDataUrl = e.target.result;
+          const img = $('facePhotoPreview');
+          const ph = $('facePreviewPlaceholder');
+          img.src = faceState.photoDataUrl;
+          img.style.display = 'block';
+          ph.style.display = 'none';
+          $('btnFaceAnalyze').disabled = false;
+          $('faceExplainLbl').textContent = 'Photo loaded. Click Analyze.';
+        };
+        reader.readAsDataURL(file);
+      }
+
+      async function analyzeFacePhoto() {
+        if (!faceState.photoDataUrl) {
+          showToast('Choose a photo first');
+          return;
+        }
+        if (faceState.analyzing) return;
+        faceState.analyzing = true;
+        const btn = $('btnFaceAnalyze');
+        btn.disabled = true;
+        btn.textContent = 'Analyzing…';
+        $('faceExplainLbl').textContent = 'Running DeepFace on your photo (first time may take ~30s)…';
+        try {
+          const res = await fetch('/api/camera/photo', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ image: faceState.photoDataUrl }),
+            cache: 'no-store',
+          });
+          const data = await res.json().catch(() => null);
+          if (!res.ok || !data || !data.ok) {
+            const detail = (data && data.detail) ? data.detail : `HTTP ${res.status}`;
+            throw new Error(typeof detail === 'string' ? detail : JSON.stringify(detail));
+          }
+          applyFacePanelFromMqtt(data, true);
+          setFaceServiceBadge(true);
+          showToast('Analysis complete');
+        } catch (e) {
+          console.warn('photo analyze failed', e);
+          $('faceExplainLbl').textContent = 'Analysis failed: ' + (e.message || e);
+          showToast('Analysis failed');
+        } finally {
+          faceState.analyzing = false;
+          btn.disabled = !faceState.photoDataUrl;
+          btn.textContent = 'Analyze';
+        }
+      }
+
+      (function initFacePhotoUpload() {
+        const input = $('facePhotoInput');
+        if (!input) return;
+        input.addEventListener('change', () => {
+          const f = input.files && input.files[0];
+          if (f) onFacePhotoSelected(f);
+          input.value = '';
+        });
+      })();
+
+      function updateStateUI(speakingState) {
+        state.speakingState = speakingState;
+        state.isSpeaking = speakingState === 'speaking';
+        const waveform = $('stateWaveform');
+        const avatar = $('characterAvatar');
+        
+        waveform.className = 'waveform ' + speakingState;
+        avatar.className = 'character-avatar ' + speakingState;
+        
+        const stateMap = {
+          'idle': { text: '待机', icon: '🎀', emoji: '😊' },
+          'listening': { text: '聆听中', icon: '👂', emoji: '🤔' },
+          'thinking': { text: '思考中', icon: '💭', emoji: '🤨' },
+          'speaking': { text: '说话中', icon: '💬', emoji: '😄' },
+          'sleeping': { text: '休眠', icon: '😴', emoji: '💤' }
+        };
+        
+        const info = stateMap[speakingState] || stateMap.idle;
+        $('aiStateText').textContent = info.text;
+        $('speakingState').textContent = info.text;
+        $('stateLabel').innerHTML = `<span>${info.icon}</span><span>${info.text}</span>`;
+        avatar.textContent = info.emoji;
+      }
+
+      function normalizeEmotionKey(emotion) {
+        if (!emotion) return 'NEUTRAL';
+        const u = String(emotion).toUpperCase().replace(/-/g, '_');
+        const alias = {
+          HAPPY: 'HAPPY', HAPPINESS: 'HAPPY',
+          SAD: 'SAD', SADNESS: 'SAD',
+          ANGRY: 'ANGRY', ANGER: 'ANGRY',
+          SURPRISED: 'SURPRISED', SURPRISE: 'SURPRISED',
+          FEAR: 'FEARFUL', FEARFUL: 'FEARFUL',
+          DISGUST: 'DISGUSTED', DISGUSTED: 'DISGUSTED',
+          NEUTRAL: 'NEUTRAL', ANXIOUS: 'FEARFUL',
+        };
+        return alias[u] || u;
+      }
+
+      function updateEmotionUI(emotion, type) {
+        const key = normalizeEmotionKey(emotion);
+        const emotionMap = {
+          'HAPPY': { text: '开心', emoji: '😊' },
+          'LAUGH': { text: 'Big smile', emoji: '😆' },
+          'SAD': { text: '难过', emoji: '😢' },
+          'ANGRY': { text: '生气', emoji: '😠' },
+          'SURPRISED': { text: '惊讶', emoji: '😲' },
+          'FEARFUL': { text: '害怕', emoji: '😨' },
+          'DISGUSTED': { text: '厌恶', emoji: '🤢' },
+          'NEUTRAL': { text: '平静', emoji: '😐' },
+          'EXCITED': { text: '兴奋', emoji: '🤩' },
+          'CALM': { text: '冷静', emoji: '😌' }
+        };
+
+        const info = emotionMap[key] || { text: emotion, emoji: '🤖' };
+
+        if (type === 'ai') {
+          state.aiEmotion = key;
+          $('aiEmotion').textContent = info.text;
+          $('aiEmoji').textContent = info.emoji;
+          $('emotionLabel').innerHTML = `<span>${info.emoji}</span><span>${info.text}</span>`;
+          $('characterAvatar').textContent = info.emoji;
+          addEmotionHistory(emotion);
+        } else if (type === 'user') {
+          state.userEmotion = key;
+          $('userEmotion').textContent = info.text;
+          $('userEmoji').textContent = info.emoji;
+        }
+      }
+
+      function updateExpressionUI(expression) {
+        state.aiExpression = expression;
+        const expressionMap = {
+          'neutral': { text: '自然', emoji: '😐' },
+          'happy': { text: '开心', emoji: '😊' },
+          'sad': { text: '难过', emoji: '😢' },
+          'angry': { text: '生气', emoji: '😠' },
+          'surprised': { text: '惊讶', emoji: '😲' },
+          'crying': { text: '哭泣', emoji: '😭' },
+          'smug': { text: '得意', emoji: '😏' },
+          'annoyed': { text: '烦躁', emoji: '😤' },
+          'blushing': { text: '脸红', emoji: '😳' },
+          'thinking': { text: '思考', emoji: '🤔' }
+        };
+        const info = expressionMap[expression] || { text: expression, emoji: '🤖' };
+        $('aiExpression').textContent = info.text;
+        $('exprEmoji').textContent = info.emoji;
+      }
+
+      function initEmotionHistory() {
+        const container = $('emotionHistory');
+        for (let i = 0; i < 20; i++) {
+          const bar = document.createElement('div');
+          bar.className = 'emotion-bar-item';
+          bar.style.height = '4px';
+          container.appendChild(bar);
+        }
+      }
+
+      function addEmotionHistory(emotion) {
+        state.emotionHistory.push(emotion);
+        if (state.emotionHistory.length > 20) state.emotionHistory.shift();
+        
+        const colors = {
+          'HAPPY': '#ffd93d',
+          'SAD': '#5352ed',
+          'ANGRY': '#ff4757',
+          'SURPRISED': '#ff6b81',
+          'FEARFUL': '#6c5ce7',
+          'DISGUSTED': '#a55eea',
+          'NEUTRAL': '#8888a0',
+          'EXCITED': '#ff9f43',
+          'CALM': '#2ed573'
+        };
+        
+        const bars = $('emotionHistory').children;
+        const heights = [8, 12, 16, 20, 16, 12, 8];
+        
+        for (let i = 0; i < bars.length; i++) {
+          const emotion = state.emotionHistory[i] || 'NEUTRAL';
+          bars[i].style.background = colors[emotion] || colors.NEUTRAL;
+          bars[i].style.height = heights[i % heights.length] + 'px';
+        }
+      }
+
+      function appendLog(topic, data, isError = false) {
+        const logPanel = $('mqttLog');
+        const entry = document.createElement('div');
+        entry.className = 'log-entry';
+        const dataStr = typeof data === 'object' ? JSON.stringify(data) : data;
+        entry.innerHTML = `<span class="log-time">[${nowIso()}]</span> <span class="${isError ? 'log-error' : 'log-topic'}">${topic}</span> ${isError ? '' : dataStr}`;
+        logPanel.appendChild(entry);
+        logPanel.scrollTop = logPanel.scrollHeight;
+        while (logPanel.children.length > 100) logPanel.removeChild(logPanel.firstChild);
+      }
+
+      // ----- Direct messages (MQTT peer, figure/{id}/dm/direct/{recipient}) -----
+      function appendDmEntry({ outbound, from, to, text, ts }) {
+        const panel = $('dmPanel');
+        if (!panel) return;
+        const hint = panel.querySelector('.dm-hint');
+        if (hint && hint.textContent.includes('Inbox')) hint.remove();
+
+        const row = document.createElement('div');
+        row.className = 'dm-row ' + (outbound ? 'out' : 'in');
+        const t = typeof ts === 'number' ? new Date(ts * 1000).toISOString().substring(11, 19) : nowIso().substring(11, 19);
+        const meta = outbound
+          ? `You → ${escapeHtml(to || '')} · ${t}`
+          : `${escapeHtml(from || '?')} → you · ${t}`;
+        row.innerHTML = `<div class="dm-meta">${meta}</div><div class="dm-text">${escapeHtml(text || '')}</div>`;
+        panel.prepend(row);
+        while (panel.children.length > 50) panel.removeChild(panel.lastChild);
+      }
+
+      function handleDirectMessage(topic, data) {
+        if (!sessionUser) return;
+        const prefix = `${baseTopic()}/dm/direct/`;
+        if (!topic.startsWith(prefix)) return;
+        const recipient = topic.slice(prefix.length);
+        if (recipient !== sessionUser.userId) return;
+        const from = data.from_display_name || data.from_user_id || '?';
+        if (data.from_user_id === sessionUser.userId) return;
+        appendDmEntry({ outbound: false, from, text: data.text || '', ts: data.ts });
+        showToast('New DM from ' + from);
+      }
+
+      function sendDirectMessage() {
+        if (!state.connected || !sessionUser) {
+          showToast('Connect to broker first');
+          return;
+        }
+        const rid = slugDmUserId($('dmRecipientId').value);
+        if (!rid) {
+          showToast('Enter recipient User ID');
+          return;
+        }
+        if (rid === sessionUser.userId) {
+          showToast('Cannot DM yourself');
+          return;
+        }
+        const text = ($('dmInput').value || '').trim();
+        if (!text) return;
+        const ts = Date.now() / 1000;
+        const payload = {
+          figure_id: state.figureId,
+          from_user_id: sessionUser.userId,
+          from_display_name: sessionUser.displayName || sessionUser.userId,
+          to_user_id: rid,
+          text,
+          ts,
+        };
+        const t = `${baseTopic()}/dm/direct/${rid}`;
+        state.client.publish(t, JSON.stringify(payload));
+        appendDmEntry({
+          outbound: true,
+          from: sessionUser.displayName || sessionUser.userId,
+          to: rid,
+          text,
+          ts,
+        });
+        $('dmInput').value = '';
+        appendLog('DM publish →', { topic: t, ...payload });
+      }
+
+      // ==================== 消息处理 ====================
+      function addChatMessage(text, sender, emotion = null) {
+        const chatMessages = $('chatMessages');
+        const emptyState = chatMessages.querySelector('.empty-state');
+        if (emptyState) emptyState.remove();
+
+        const messageEl = document.createElement('div');
+        messageEl.className = `message ${sender}`;
+        const userLabel = sessionUser && sessionUser.displayName ? sessionUser.displayName : 'Me';
+        messageEl.innerHTML = `
+          <div class="sender">${sender === 'ai' ? 'Asuka' : userLabel}</div>
+          <div class="text">${escapeHtml(text)}</div>
+          <div class="time">${nowIso().substring(11, 16)}</div>
+        `;
+        
+        chatMessages.appendChild(messageEl);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        state.messages.push({ sender, text, emotion, time: nowIso() });
+        
+        if (sender === 'ai' && state.notifications) {
+          showNotification('Asuka', text.substring(0, 50));
+        }
+        
+        if (sender === 'ai' && state.sound) {
+          playNotificationSound();
+        }
+      }
+
+      function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      function handleMessage(topic, payload) {
+        const data = safeJson(payload);
+        appendLog(topic, data);
+        if (!data) return;
+
+        const dmPrefix = `${baseTopic()}/dm/direct/`;
+        if (topic.startsWith(dmPrefix)) {
+          handleDirectMessage(topic, data);
+          return;
+        }
+
+        if (topic.endsWith('/camera/state')) {
+          if (data.running || data.photo_mode) setFaceServiceBadge(true);
+          return;
+        }
+        if (topic.endsWith('/emotion/value/face')) {
+          applyFacePanelFromMqtt(data, true);
+          return;
+        }
+        if (topic.endsWith('/emotion/face')) {
+          applyFacePanelFromMqtt(data, true);
+          return;
+        }
+
+        // expression/state 不是以 expression 结尾
+        if (topic.includes('/expression/state') && data.expression) {
+          updateExpressionUI(data.expression);
+          return;
+        }
+
+        const topicParts = topic.split('/');
+        const action = topicParts[topicParts.length - 1];
+
+        switch (action) {
+          case 'emotion':
+            if (data.emotion) updateEmotionUI(data.emotion, 'ai');
+            break;
+          case 'user':
+            if (data.emotion) updateEmotionUI(data.emotion, 'user');
+            break;
+          case 'expression':
+            if (data.expression) updateExpressionUI(data.expression);
+            break;
+          case 'stream':
+            const chatMessages = $('chatMessages');
+            let lastMsg = chatMessages.lastElementChild;
+            if (!lastMsg || lastMsg.classList.contains('user')) {
+              addChatMessage(data.text || '', 'ai', data.emotion);
+            } else {
+              lastMsg.querySelector('.text').textContent += data.text || '';
+            }
+            updateStateUI('speaking');
+            break;
+          case 'final':
+            if (data.reply) {
+              const chatMessages = $('chatMessages');
+              let lastMsg = chatMessages.lastElementChild;
+              if (lastMsg && lastMsg.classList.contains('ai') && lastMsg.dataset.final !== 'true') {
+                lastMsg.querySelector('.text').textContent = data.reply;
+                lastMsg.dataset.final = 'true';
+              } else {
+                addChatMessage(data.reply, 'ai', data.emotion);
+              }
+            }
+            if (data.emotion) updateEmotionUI(data.emotion, 'ai');
+            updateStateUI('idle');
+            break;
+          case 'state':
+            // speaking/state 与 system/state 都以 state 结尾，防止误判
+            if (topic.includes('/speaking/') && data.state) updateStateUI(data.state);
+            break;
+        }
+      }
+
+      // ==================== MQTT 连接 ====================
+      function connect() {
+        state.figureId = $('figureIdInput').value || 'figure01';
+        state.brokerUrl = $('brokerUrlInput').value || 'ws://localhost:9002';
+        saveSettings();
+        
+        const url = state.brokerUrl;
+        const topic = baseTopic();
+        
+        $('baseTopic').textContent = topic;
+        appendLog('连接中...', `URL: ${url}`);
+
+        if (!window.mqtt || !window.mqtt.connect) {
+          appendLog('错误', 'mqtt.js 未加载', true);
+          showToast('错误：MQTT 库未加载');
+          return;
+        }
+
+        if (state.client) {
+          try { state.client.end(true); } catch (e) {}
+          state.client = null;
+        }
+
+        const clientId = `ai_figure_ui_${Math.random().toString(16).slice(2, 10)}`;
+        const opts = {
+          clientId,
+          protocolVersion: 4,
+          keepalive: 60,
+          reconnectPeriod: state.autoReconnect ? 1000 : 0,
+          connectTimeout: 30000,
+          clean: true,
+          resubscribe: true,
+        };
+
+        const client = mqtt.connect(url, opts);
+        state.client = client;
+
+        client.on('connect', () => {
+          updateConnectionUI(true);
+          appendLog('已连接', `订阅 ${topic}/#`);
+          showToast('连接成功');
+          
+          client.subscribe(`${topic}/#`, { qos: 0 }, (err) => {
+            if (err) appendLog('订阅错误', err.message, true);
+          });
+
+          client.publish(`${topic}/system/state`, JSON.stringify({
+            figure_id: state.figureId,
+            state: 'online'
+          }));
+        });
+
+        client.on('reconnect', () => {
+          updateStateUI('idle');
+          appendLog('重连中...', '');
+        });
+
+        client.on('close', () => {
+          // mqtt.js v4 close event: first arg is error (null if clean close)
+          updateConnectionUI(false);
+          updateStateUI('idle');
+          appendLog('连接已断开', '');
+          showToast('连接已断开');
+        });
+
+        client.on('offline', () => {
+          appendLog('MQTT 离线', '');
+        });
+
+        client.on('end', () => {
+          appendLog('MQTT 会话结束', '');
+        });
+
+        client.on('error', (err) => {
+          appendLog('连接错误', err.message, true);
+          showToast('连接错误：' + err.message);
+        });
+
+        client.on('message', (topic, payload) => {
+          handleMessage(topic, payload);
+        });
+      }
+
+      function disconnect() {
+        if (state.client) {
+          state.client.publish(`${baseTopic()}/system/state`, JSON.stringify({
+            figure_id: state.figureId,
+            state: 'offline'
+          }));
+          state.client.end(true);
+          state.client = null;
+        }
+        updateConnectionUI(false);
+        updateStateUI('idle');
+      }
+
+      function toggleConnection() {
+        if (state.connected) {
+          disconnect();
+        } else {
+          connect();
+        }
+      }
+
+      function interruptSpeaking() {
+        if (!state.connected || !state.isSpeaking) return;
+        
+        const payload = { figure_id: state.figureId, action: 'interrupt' };
+        state.client.publish(`${baseTopic()}/control`, JSON.stringify(payload));
+        appendLog('打断指令 →', payload);
+        updateStateUI('idle');
+        showToast('已发送打断指令');
+      }
+
+      // ==================== 发送消息 ====================
+      function sendMessage() {
+        const input = $('messageInput');
+        const text = input.value.trim();
+        if (!text || !state.connected) return;
+
+        const payload = {
+          figure_id: state.figureId,
+          text: text,
+          emotion: 'NEUTRAL',
+          share_emotion: state.shareEmotion,
+          user_id: sessionUser ? sessionUser.userId : undefined,
+          session_id: sessionUser ? sessionUser.sessionId : undefined,
+          room_id: sessionUser && sessionUser.roomId ? sessionUser.roomId : undefined,
+          share_anonymous: sessionUser ? !!sessionUser.shareAnonymous : undefined
+        };
+
+        state.client.publish(`${baseTopic()}/input/text`, JSON.stringify(payload));
+        addChatMessage(text, 'user');
+        input.value = '';
+        updateStateUI('thinking');
+        appendLog('发送 →', payload);
+      }
+
+      function sendQuickPhrase(text) {
+        if (!state.connected) {
+          showToast('请先连接服务');
+          return;
+        }
+        $('messageInput').value = text;
+        sendMessage();
+      }
+
+      // ==================== 语音输入 ====================
+      function initSpeechRecognition() {
+        if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+          console.log('浏览器不支持语音识别');
+          return;
+        }
+        
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        state.recognition = new SpeechRecognition();
+        state.recognition.continuous = false;
+        state.recognition.interimResults = true;
+        state.recognition.lang = 'zh-CN';
+
+        state.recognition.onresult = (event) => {
+          const transcript = Array.from(event.results)
+            .map(result => result[0].transcript)
+            .join('');
+          
+          if (event.results[0].isFinal) {
+            $('messageInput').value = transcript;
+            sendMessage();
+          } else {
+            $('messageInput').value = transcript;
+          }
+        };
+
+        state.recognition.onend = () => {
+          state.isRecording = false;
+          $('micBtn').classList.remove('recording');
+        };
+
+        state.recognition.onerror = (event) => {
+          console.error('语音识别错误:', event.error);
+          state.isRecording = false;
+          $('micBtn').classList.remove('recording');
+          showToast('语音识别错误: ' + event.error);
+        };
+      }
+
+      function toggleMic() {
+        if (!state.recognition) {
+          showToast('浏览器不支持语音识别');
+          return;
+        }
+
+        if (state.isRecording) {
+          state.recognition.stop();
+        } else {
+          if (!state.connected) {
+            showToast('请先连接服务');
+            return;
+          }
+          state.recognition.start();
+          state.isRecording = true;
+          $('micBtn').classList.add('recording');
+        }
+      }
+
+      // ==================== 设置切换 ====================
+      function toggleShareEmotion() {
+        state.shareEmotion = !state.shareEmotion;
+        $('shareEmotionToggle').classList.toggle('active', state.shareEmotion);
+        saveSettings();
+      }
+
+      function toggleAutoReconnect() {
+        state.autoReconnect = !state.autoReconnect;
+        $('autoReconnectToggle').classList.toggle('active', state.autoReconnect);
+        saveSettings();
+      }
+
+      function toggleNotifications() {
+        state.notifications = !state.notifications;
+        $('notificationsToggle').classList.toggle('active', state.notifications);
+        saveSettings();
+      }
+
+      function toggleSound() {
+        state.sound = !state.sound;
+        $('soundToggle').classList.toggle('active', state.sound);
+        saveSettings();
+      }
+
+      // ==================== 通知与提示 ====================
+      function showNotification(title, content) {
+        const notification = $('notification');
+        notification.querySelector('.notification-content').textContent = content;
+        notification.classList.add('show');
+        setTimeout(() => notification.classList.remove('show'), 3000);
+      }
+
+      function showToast(message) {
+        const toast = $('toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+      }
+
+      function playNotificationSound() {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        
+        oscillator.frequency.value = 800;
+        oscillator.type = 'sine';
+        gainNode.gain.value = 0.1;
+        
+        oscillator.start();
+        oscillator.stop(audioCtx.currentTime + 0.1);
+      }
+
+      // ==================== 历史记录 ====================
+      function showHistory() {
+        if (state.messages.length === 0) {
+          showToast('暂无对话记录');
+          return;
+        }
+        
+        const history = state.messages.map(m => 
+          `[${m.time}] ${m.sender === 'ai' ? '明日香' : '用户'}: ${m.text.substring(0, 100)}`
+        ).join('\n\n');
+        
+        alert('对话历史 (最近50条):\n\n' + history.substring(0, 2000));
+      }
+
+      // ==================== 辅助功能 ====================
+      function clearChat() {
+        $('chatMessages').innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">💬</div>
+            <div class="empty-state-text">对话已清空<br/>连接服务后可以继续对话</div>
+          </div>
+        `;
+        state.messages = [];
+      }
+
+      function clearLog() { $('mqttLog').innerHTML = ''; }
+
+      // ==================== 输入处理 ====================
+      $('messageInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          sendMessage();
+        }
+      });
+
+      $('messageInput').addEventListener('input', function() {
+        this.style.height = 'auto';
+        this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+      });
+
+      const dmInputEl = $('dmInput');
+      if (dmInputEl) {
+        dmInputEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendDirectMessage();
+          }
+        });
+      }
+
+       // 用户信息展示与登出逻辑
+      function updateUserInfo() {
+        if (window.currentUser) {
+          const badge = document.getElementById('userBadge');
+          if (badge) {
+            // 显示：用户名 @ 房间号
+            badge.textContent = `${window.currentUser.displayName || window.currentUser.userId} @ ${window.currentUser.roomId}`;
+          }
+        }
+      }
+
+      function logout() {
+        if (confirm('确定要退出登录吗？')) {
+          // 清理 sessionStorage
+          sessionStorage.removeItem('aiFigureSession');
+          // 强制跳转回登录页
+          window.location.replace('login.html');
+        }
+      }
+
+      // 在页面加载完成后执行展示逻辑
+      document.addEventListener('DOMContentLoaded', updateUserInfo);
+
+      // 初始化
+      init();
+
+      // 浏览器标签页可见性变化时检查/恢复连接
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && state.autoReconnect && !state.connected && !state.client) {
+          appendLog('页面可见', '尝试重新连接...');
+          connect();
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,13 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { synthesizeWithCosyVoice } from './cosyvoice'
 
-const MIMO_BASE_URL = process.env.MIMO_BASE_URL ?? 'https://api.mimovideo.com/v1'
+const MIMO_BASE_URL = process.env.MIMO_BASE_URL ?? 'https://api.xiaomimimo.com/v1'
 const MIMO_API_KEY = process.env.MIMO_API_KEY ?? ''
+const MIMO_TTS_VOICE = process.env.MIMO_TTS_VOICE ?? 'default_zh'
 const TTS_MODEL = 'mimo-v2-tts'
 const TTS_ENDPOINT = `${MIMO_BASE_URL}/chat/completions`
 const SAMPLE_RATE = 24000
 const CHANNELS = 1
 const BITS_PER_SAMPLE = 16
+type Lang = 'zh' | 'en'
 
 function buildWav(pcmData: Buffer): Buffer {
   const dataSize = pcmData.byteLength
@@ -32,24 +34,31 @@ function cleanSpeechText(text: string) {
     .trim()
 }
 
-async function synthesizeMimoTts(text: string) {
+async function synthesizeMimoTts(text: string, lang: Lang) {
   if (!MIMO_API_KEY) {
     return NextResponse.json({ error: 'MIMO_API_KEY is not configured' }, { status: 500 })
   }
 
-  const upstream = await fetch(TTS_ENDPOINT, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${MIMO_API_KEY}`,
-    },
-    body: JSON.stringify({
-      model: TTS_MODEL,
-      messages: [{ role: 'assistant', content: cleanSpeechText(text) }],
-      audio: { format: 'pcm16', voice: 'default_en' },
-      stream: true,
-    }),
-  })
+  let upstream: Response
+  try {
+    upstream = await fetch(TTS_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'api-key': MIMO_API_KEY,
+        Authorization: `Bearer ${MIMO_API_KEY}`,
+      },
+      body: JSON.stringify({
+        model: TTS_MODEL,
+        messages: [{ role: 'assistant', content: cleanSpeechText(text) }],
+        audio: { format: 'pcm16', voice: MIMO_TTS_VOICE },
+        stream: true,
+      }),
+    })
+  } catch (error) {
+    console.error('[tts] mimo fetch failed:', error)
+    return NextResponse.json({ error: 'TTS upstream is unreachable' }, { status: 502 })
+  }
 
   if (!upstream.ok || !upstream.body) {
     const err = await upstream.text().catch(() => '')
@@ -83,18 +92,20 @@ async function synthesizeMimoTts(text: string) {
   }
 
   return new Response(new Uint8Array(buildWav(Buffer.concat(pcmChunks))), {
-    headers: { 'Content-Type': 'audio/wav', 'Cache-Control': 'no-cache' },
+    headers: { 'Content-Type': 'audio/wav', 'Cache-Control': 'no-cache', 'X-TTS-Provider': 'mimo' },
   })
 }
 
 export async function POST(req: NextRequest) {
   let text = ''
   let voiceSampleAudio: string | undefined
+  let lang: Lang = 'en'
 
   try {
     const body = await req.json()
     text = String(body.text ?? '').trim()
     voiceSampleAudio = typeof body.voiceSampleAudio === 'string' ? body.voiceSampleAudio : undefined
+    lang = body.lang === 'zh' ? 'zh' : 'en'
   } catch {
     return NextResponse.json({ error: 'Invalid body' }, { status: 400 })
   }
@@ -113,5 +124,5 @@ export async function POST(req: NextRequest) {
   }
 
   console.info(`[tts] provider=mimo textLen=${cleanText.length}`)
-  return synthesizeMimoTts(cleanText)
+  return synthesizeMimoTts(cleanText, lang)
 }

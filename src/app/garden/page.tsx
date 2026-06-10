@@ -240,14 +240,18 @@ export default function GardenPage() {
       const finalReply = cleanGardenReply(reply) || 'I am here. Take your time.'
       setLiveReply('')
       setBubbleText('')
-      speakText(
+      addMessage({ role: 'companion', text: finalReply })
+
+      void speakText(
         finalReply,
         () => {
           setMood('speaking')
-          addMessage({ role: 'companion', text: finalReply })
           setBubbleText(finalReply)
         },
-        () => setMood('idle'),
+        () => {
+          setBubbleText((current) => current || finalReply)
+          setMood('idle')
+        },
         'zh',
         profile.voiceSampleAudio,
       )
