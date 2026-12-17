@@ -1,27 +1,106 @@
-![Emo Note. A sun setting over a landscape of stardust.](assets/cover.jpg)
+<div align="center">
 
-<p align="center"><strong>Emo Note · A photo journal with voice, conversation and music</strong></p>
-<p align="center"><a href="../README.md">简体中文</a>　·　<a href="#run-locally">Quick start</a>　·　<a href="setup.md">Configuration (中文)</a></p>
+<a href="#start-with-a-photo">
+  <img src="assets/cover-framed.png" alt="Emo Note. A sun setting over a landscape of stardust." width="100%" />
+</a>
 
-## Start with a photo
+<br />
 
-A photo can show the sunset you saw on the bus home. It rarely tells you which song was playing. Emo Note gives both memories a place on the same page.
+<h3>Emo Note · A Photo Journal You Can Listen &amp; Talk To</h3>
 
-![A photo turns into a cloud of particles beside the Moonbeat radio panel.](assets/studio.jpg)
+<p>
+  <sub>Turn memories into stardust — preserve moments with voice, conversation, and music</sub>
+</p>
 
-**Studio** samples the image and renders its contours with Three.js. You can type or speak about the moment and save a short conversation in your browser. **Moonbeat** searches for a track before composing a short introduction. It falls back to sample tracks when the music service is unavailable. Actual playback requires authorization and a local player.
+<p>
+  <img src="https://img.shields.io/badge/Next.js-15-111E35?style=flat-square&logo=nextdotjs&logoColor=E6C78A&labelColor=0B1426" alt="Next.js 15" />
+  <img src="https://img.shields.io/badge/React-19-111E35?style=flat-square&logo=react&logoColor=E6C78A&labelColor=0B1426" alt="React 19" />
+  <img src="https://img.shields.io/badge/Three.js-Stardust_GLSL-111E35?style=flat-square&logo=threedotjs&logoColor=E6C78A&labelColor=0B1426" alt="Three.js" />
+  <img src="https://img.shields.io/badge/TypeScript-Full_Stack-111E35?style=flat-square&logo=typescript&logoColor=E6C78A&labelColor=0B1426" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/AI_Pipeline-Multimodal_%26_Fallback-111E35?style=flat-square&labelColor=0B1426&color=1B3052" alt="Multimodal AI" />
+</p>
 
-## A concert in four entries
+<p><a href="../README.md"><strong>简体中文</strong></a> &nbsp;·&nbsp; <a href="#start-with-a-photo">Experience</a> &nbsp;·&nbsp; <a href="#spaces-overview">Spaces</a> &nbsp;·&nbsp; <a href="#run-locally">Quick Start</a> &nbsp;·&nbsp; <a href="setup.md">Configuration (中文)</a></p>
 
-The first three points below are built-in examples. The last four come from entering fictional journal entries about stage fright, a tiring rehearsal, a friend's encouragement and a joyful curtain call. The local keyword fallback produced the four points without an API key.
+<img src="assets/divider.svg" alt="" width="88%" />
 
-![The mood curve dips and recovers across four fictional entries.](assets/trace.jpg)
+</div>
 
-The [scoring code](../src/lib/mood/fusion.ts) combines an entry's emotion scores, source and previous point. Smoothing reduces sharp jumps but also delays sudden changes. This is a reflection tool with illustrative scores. It has no clinical use.
+<table>
+  <tr>
+    <td width="25%" valign="top">
+      <strong>✦ Stardust Photo Studio</strong><br />
+      <sub>Samples photo contours into interactive Three.js particle clouds and weaves visual &amp; emotional cues into 120–180 char diaries.</sub>
+    </td>
+    <td width="25%" valign="top">
+      <strong>✦ Moonbeat Radio</strong><br />
+      <sub>Retrieve-then-explain music recommendations with dual fallback (sample track library + template copy).</sub>
+    </td>
+    <td width="25%" valign="top">
+      <strong>✦ Mood Trajectory</strong><br />
+      <sub>Combines emotion classification (or local keyword fallback) with valence/arousal fusion and temporal smoothing.</sub>
+    </td>
+    <td width="25%" valign="top">
+      <strong>✦ Companion Spaces</strong><br />
+      <sub>Tuned avatar phrasing &amp; TTS pacing, Memory Nebula Gallery, Mood Trace, and Time Capsule.</sub>
+    </td>
+  </tr>
+</table>
 
-## Run locally
+<br />
 
-Use Node.js 24 and npm. To explore the visual experience and keyword mode, run these commands.
+## Start with a Photo
+
+> A photo remembers the sunset you saw on the bus home. It rarely tells you which song was playing.  
+> **Emo Note** gives the image, the conversation, and the soundtrack a place on the same page.
+
+<div align="center">
+  <img src="assets/frame-studio.png" alt="A photo turns into a cloud of particles beside the Moonbeat radio panel." width="96%" />
+</div>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>✦ Studio &amp; Diary Generation</h4>
+      <strong>Studio</strong> samples your uploaded photo and renders its contours with Three.js. Type or speak about the moment — memories, visual details, and emotional cues feed into the prompt to craft a concise first-person diary saved locally in your browser.
+    </td>
+    <td width="50%" valign="top">
+      <h4>✦ Moonbeat Retrieve-Then-Reason</h4>
+      <strong>Moonbeat</strong> searches for a real track before asking the model to write a 1–2 sentence rationale, locking in the song title and artist. It gracefully falls back to built-in sample tracks and template copy when services are unavailable.
+    </td>
+  </tr>
+</table>
+
+<br />
+
+## A Concert in Four Entries
+
+The first three points below are built-in examples. The last four come from entering fictional entries about stage fright, a tiring rehearsal, a friend's encouragement, and a joyful curtain call — evaluated via the zero-key local keyword fallback (`41 → 39 → 52 → 59`).
+
+<div align="center">
+  <img src="assets/frame-trace.png" alt="The mood curve dips and recovers across four fictional entries." width="96%" />
+</div>
+
+<p align="center">
+  <sub>The <a href="../src/lib/mood/fusion.ts">scoring engine</a> blends emotion scores, source weight, and previous-point smoothing. Illustrative reflection only — not for clinical use.</sub>
+</p>
+
+<br />
+
+## Spaces Overview
+
+<div align="center">
+  <img src="assets/frame-home.png" alt="Emo Note home page and memory spaces" width="94%" />
+  <br />
+  <strong>Home · Stardust Memory Spaces</strong><br />
+  <sub>GLSL stardust ridge landing screen connecting Studio, Memory Gallery, Digital Human, Mood Trace, and Time Capsule.</sub>
+</div>
+
+<br />
+
+## Run Locally
+
+Use **Node.js 24** and `npm`. No API keys are needed to explore the particle canvas, memory gallery, and keyword mood curve:
 
 ```sh
 git clone https://github.com/qinghai-K/Accompanying-Journal.git
@@ -30,14 +109,21 @@ npm ci --ignore-scripts
 npm run dev
 ```
 
-Open [Studio](http://127.0.0.1:3000/studio), [Mood Trace](http://127.0.0.1:3000/mood) or [Memory Garden](http://127.0.0.1:3000/garden). Mood entries and time capsules reset on reload. Saved memories are kept in the current browser with size limits.
+Open [Studio](http://127.0.0.1:3000/studio), [Mood Trace](http://127.0.0.1:3000/mood), or [Gallery](http://127.0.0.1:3000/gallery). Mood entries and time capsules reset on reload; saved memories persist locally in IndexedDB.
 
-For the optional voice gateway, stop the web server, run `npm ci --prefix gateway --ignore-scripts` followed by `npm run dev:all`. The web server uses port 3000 and the gateway defaults to port 8080. To change the latter, set `PORT` in `gateway/.env` and update `NEXT_PUBLIC_GATEWAY_WS_URL` in `.env.local` to match.
+For the optional voice gateway, stop the web server, run `npm ci --prefix gateway --ignore-scripts`, then start `npm run dev:all` (web on port `3000`, gateway on `8080`).
 
-## Optional integrations
+## Optional Integrations
 
-Copy [the web template](../.env.local.example) to `.env.local` and [the gateway template](../gateway/.env.example) to `gateway/.env`. Add only the services you need. DashScope powers image understanding, transcription and chat. MiMo provides speech output. Local CosyVoice, the avatar SDK, NetEase Cloud Music and the local emotion classifier each need separate setup. See [setup notes](setup.md) for details.
+Copy [`.env.local.example`](../.env.local.example) to `.env.local` and [`gateway/.env.example`](../gateway/.env.example) to `gateway/.env`, enabling only the services you need (DashScope, MiMo, CosyVoice, avatar SDK, NetEase Cloud Music, or local emotion classifier). See [setup notes (中文)](setup.md) for details.
 
-Keep this prototype on a trusted local machine. The avatar SDK receives a credential in the browser and the music controls can interact with a local player. External services may receive submitted content. Use test credentials and media you have permission to use. Never commit personal files, login data or live credentials.
+> [!NOTE]
+> Keep this prototype on a trusted local machine. External services may receive submitted text/media; never commit personal data, login sessions, or live credentials.
 
-The garden includes CC0 assets from Kenney's [Fantasy Town](../public/assets/kenny/fantasy-town/License.txt) and [Holiday Kit](../public/assets/kenny/holiday-kit/License.txt).
+<br />
+
+<div align="center">
+  <img src="assets/divider.svg" alt="" width="76%" />
+  <br />
+  <sub>✦ <strong>Emo Note</strong> · Let memories answer back · <a href="../README.md">简体中文</a> ✦</sub>
+</div>

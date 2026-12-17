@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 568" width="1080" height="568" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1080" y2="568" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A1324"/>
+      <stop offset="52%" stop-color="#0F1C34"/>
+      <stop offset="100%" stop-color="#0B1426"/>
+    </linearGradient>
+    <radialGradient id="sunsetGlow" cx="920" cy="76" r="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6B882" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#E6C78A" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#0A1324" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="leftGlow" cx="140" cy="490" r="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5A8DEE" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0A1324" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#15233D" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#101B30" stop-opacity="0.94"/>
+    </linearGradient>
+    <linearGradient id="coreCardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1B2B47" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#121F37" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="goldStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F3D9A4" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#C89F5C" stop-opacity="0.34"/>
+    </linearGradient>
+    <marker id="arrowHead" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1.2 1.2 L 8.8 5 L 1.2 8.8 z" fill="#E6C78A"/>
+    </marker>
+    <style>
+      .f-sans { font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .f-mono { font-family: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace; }
+    </style>
+  </defs>
+
+  <!-- Outer Rounded Canvas -->
+  <rect x="2" y="2" width="1076" height="564" rx="18" fill="url(#bg)" stroke="#E6C78A" stroke-opacity="0.38" stroke-width="1.5"/>
+  <rect x="2" y="2" width="1076" height="564" rx="18" fill="url(#sunsetGlow)"/>
+  <rect x="2" y="2" width="1076" height="564" rx="18" fill="url(#leftGlow)"/>
+
+  <!-- Subtle Stardust Ambient Dots -->
+  <g fill="#F4DFB3">
+    <circle cx="84" cy="36" r="1.1" fill-opacity="0.45"/>
+    <circle cx="318" cy="24" r="0.9" fill-opacity="0.35"/>
+    <circle cx="645" cy="30" r="1.2" fill-opacity="0.4"/>
+    <circle cx="888" cy="44" r="1.4" fill-opacity="0.55"/>
+    <circle cx="1012" cy="64" r="1.0" fill-opacity="0.45"/>
+    <circle cx="965" cy="28" r="1.8" fill-opacity="0.65"/>
+    <circle cx="52" cy="296" r="1.0" fill-opacity="0.3"/>
+    <circle cx="1034" cy="336" r="1.2" fill-opacity="0.35"/>
+    <circle cx="990" cy="528" r="1.1" fill-opacity="0.35"/>
+    <circle cx="118" cy="540" r="0.9" fill-opacity="0.3"/>
+  </g>
+
+  <!-- Header -->
+  <path d="M44 33 L46.2 39.8 L53 42 L46.2 44.2 L44 51 L41.8 44.2 L35 42 L41.8 39.8 Z" fill="#E6C78A"/>
+  <text x="64" y="40" class="f-sans" font-size="17" font-weight="700" fill="#F5EFE2" letter-spacing="0.6">Emo Note · 多模态交互与 AI 编排架构</text>
+  <text x="64" y="61" class="f-sans" font-size="12" fill="#9EB0CC">从影像星尘渲染、双链路语音接入，到 Prompt 日记生成、先检索后推荐与双层降级兜底</text>
+  <rect x="852" y="28" width="190" height="26" rx="13" fill="#172744" stroke="#E6C78A" stroke-opacity="0.44" stroke-width="1"/>
+  <text x="947" y="45" text-anchor="middle" class="f-mono" font-size="10.5" fill="#E6C78A">Next.js 15 · Three.js · WS</text>
+
+  <!-- Layer 1 Header Pill -->
+  <line x1="36" y1="92" x2="390" y2="92" stroke="#E6C78A" stroke-opacity="0.2" stroke-width="1"/>
+  <line x1="690" y1="92" x2="1044" y2="92" stroke="#E6C78A" stroke-opacity="0.2" stroke-width="1"/>
+  <rect x="396" y="81" width="288" height="22" rx="11" fill="#13223B" stroke="#E6C78A" stroke-opacity="0.32" stroke-width="1"/>
+  <text x="540" y="96" text-anchor="middle" class="f-mono" font-size="10" font-weight="600" fill="#D8B779" letter-spacing="0.9">01 · MULTIMODAL INPUT &amp; STARDUST</text>
+
+  <!-- Layer 1 Cards (y=114, h=86) -->
+  <!-- Card 1.1 -->
+  <rect x="36" y="114" width="320" height="86" rx="12" fill="url(#cardBg)" stroke="#8BA5CE" stroke-opacity="0.28" stroke-width="1"/>
+  <rect x="52" y="128" width="102" height="20" rx="10" fill="#203457"/>
+  <text x="103" y="142" text-anchor="middle" class="f-mono" font-size="10" fill="#9CC2FF">Three.js · GLSL</text>
+  <text x="164" y="143" class="f-sans" font-size="14" font-weight="700" fill="#F4EFE4">影像粒子化采样</text>
+  <text x="52" y="166" class="f-sans" font-size="11.5" fill="#A9BAD4">像素采样提取人物与景物轮廓，将照片</text>
+  <text x="52" y="184" class="f-sans" font-size="11.5" fill="#A9BAD4">化作可实时交互的星尘粒子云</text>
+
+  <!-- Card 1.2 -->
+  <rect x="380" y="114" width="320" height="86" rx="12" fill="url(#cardBg)" stroke="#8BA5CE" stroke-opacity="0.28" stroke-width="1"/>
+  <rect x="396" y="128" width="90" height="20" rx="10" fill="#203457"/>
+  <text x="441" y="142" text-anchor="middle" class="f-mono" font-size="10" fill="#9CC2FF">WS Gateway</text>
+  <text x="496" y="143" class="f-sans" font-size="14" font-weight="700" fill="#F4EFE4">文字 / 语音双入口</text>
+  <text x="396" y="166" class="f-sans" font-size="11.5" fill="#A9BAD4">WebSocket 网关流式传输 WAV 录音片段</text>
+  <text x="396" y="184" class="f-sans" font-size="11.5" fill="#A9BAD4">断连自动回退 HTTP 接口 + ASR 文本纠错</text>
+
+  <!-- Card 1.3 -->
+  <rect x="724" y="114" width="320" height="86" rx="12" fill="url(#cardBg)" stroke="#8BA5CE" stroke-opacity="0.28" stroke-width="1"/>
+  <rect x="740" y="128" width="90" height="20" rx="10" fill="#203457"/>
+  <text x="785" y="142" text-anchor="middle" class="f-mono" font-size="10" fill="#9CC2FF">Local-First</text>
+  <text x="840" y="143" class="f-sans" font-size="14" font-weight="700" fill="#F4EFE4">零密钥可试 · 本机留存</text>
+  <text x="740" y="166" class="f-sans" font-size="11.5" fill="#A9BAD4">无需 API 密钥即可体验星尘、回廊与曲线</text>
+  <text x="740" y="184" class="f-sans" font-size="11.5" fill="#A9BAD4">IndexedDB 本地存储记忆，按需配置服务</text>
+
+  <!-- Layer 1 -> Layer 2 Flow Connectors -->
+  <line x1="196" y1="201" x2="196" y2="249" stroke="#E6C78A" stroke-opacity="0.65" stroke-width="1.5" stroke-dasharray="3.5 3.5" marker-end="url(#arrowHead)"/>
+  <line x1="540" y1="201" x2="540" y2="215" stroke="#E6C78A" stroke-opacity="0.65" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <line x1="540" y1="239" x2="540" y2="249" stroke="#E6C78A" stroke-opacity="0.75" stroke-width="1.5" marker-end="url(#arrowHead)"/>
+  <line x1="884" y1="201" x2="884" y2="249" stroke="#E6C78A" stroke-opacity="0.65" stroke-width="1.5" stroke-dasharray="3.5 3.5" marker-end="url(#arrowHead)"/>
+
+  <!-- Layer 2 Header Pill (centered cleanly between x=376..704) -->
+  <line x1="36" y1="227" x2="368" y2="227" stroke="#E6C78A" stroke-opacity="0.22" stroke-width="1"/>
+  <line x1="712" y1="227" x2="1044" y2="227" stroke="#E6C78A" stroke-opacity="0.22" stroke-width="1"/>
+  <rect x="376" y="216" width="328" height="22" rx="11" fill="#182A48" stroke="#F0CE8E" stroke-opacity="0.52" stroke-width="1"/>
+  <text x="540" y="231" text-anchor="middle" class="f-mono" font-size="10" font-weight="600" fill="#F5D396" letter-spacing="0.9">02 · AI ORCHESTRATION &amp; FALLBACK CORE</text>
+
+  <!-- Layer 2 Cards (Core Highlighted, y=256, h=124) -->
+  <!-- Card 2.1 -->
+  <rect x="36" y="256" width="320" height="124" rx="12" fill="url(#coreCardBg)" stroke="url(#goldStroke)" stroke-width="1.35"/>
+  <text x="52" y="281" class="f-sans" font-size="14.5" font-weight="700" fill="#F8E7C2">影像解读 &amp; 日记生成</text>
+  <text x="52" y="299" class="f-mono" font-size="10" fill="#8EA6C8">/api/image-analyze · /api/diary</text>
+  <line x1="52" y1="309" x2="340" y2="309" stroke="#E6C78A" stroke-opacity="0.16" stroke-width="1"/>
+  <text x="52" y="329" class="f-sans" font-size="11.5" fill="#CFD9E8">• 融合回忆讲述、画面细节与情绪线索</text>
+  <text x="52" y="348" class="f-sans" font-size="11.5" fill="#CFD9E8">• Prompt 约束输出 120–180 字第一人称日记</text>
+  <text x="52" y="367" class="f-sans" font-size="11.5" fill="#E6C78A">✦ 多轮流式对话上下文记忆同步留存</text>
+
+  <!-- Card 2.2 -->
+  <rect x="380" y="256" width="320" height="124" rx="12" fill="url(#coreCardBg)" stroke="url(#goldStroke)" stroke-width="1.35"/>
+  <text x="396" y="281" class="f-sans" font-size="14.5" font-weight="700" fill="#F8E7C2">Moonbeat 先检索后推荐</text>
+  <text x="396" y="299" class="f-mono" font-size="10" fill="#8EA6C8">/api/moonbeat · NetEase API</text>
+  <line x1="396" y1="309" x2="684" y2="309" stroke="#E6C78A" stroke-opacity="0.16" stroke-width="1"/>
+  <text x="396" y="329" class="f-sans" font-size="11.5" fill="#CFD9E8">• 优先检索 / 私人漫游定曲，避免模型幻觉</text>
+  <text x="396" y="348" class="f-sans" font-size="11.5" fill="#CFD9E8">• 锁定歌名与歌手，输出 1–2 句走心推荐理由</text>
+  <text x="396" y="367" class="f-sans" font-size="11.5" fill="#7CE4A8">✦ 双层兜底：无结果切备用库 · 失败切模板</text>
+
+  <!-- Card 2.3 -->
+  <rect x="724" y="256" width="320" height="124" rx="12" fill="url(#coreCardBg)" stroke="url(#goldStroke)" stroke-width="1.35"/>
+  <text x="740" y="281" class="f-sans" font-size="14.5" font-weight="700" fill="#F8E7C2">情绪轨迹融合引擎</text>
+  <text x="740" y="299" class="f-mono" font-size="10" fill="#8EA6C8">/api/mood/analyze · mood/fusion.ts</text>
+  <line x1="740" y1="309" x2="1028" y2="309" stroke="#E6C78A" stroke-opacity="0.16" stroke-width="1"/>
+  <text x="740" y="329" class="f-sans" font-size="11.5" fill="#CFD9E8">• 开源情绪分类模型 + 本地关键词回退模式</text>
+  <text x="740" y="348" class="f-sans" font-size="11.5" fill="#CFD9E8">• 效价 / 唤醒度映射 + 记录来源置信度加权</text>
+  <text x="740" y="367" class="f-sans" font-size="11.5" fill="#F5B789">✦ 前点时序平滑：缓和单次情绪剧烈抖动</text>
+
+  <!-- Layer 2 -> Layer 3 Flow Connectors -->
+  <line x1="196" y1="381" x2="196" y2="431" stroke="#E6C78A" stroke-opacity="0.65" stroke-width="1.5" stroke-dasharray="3.5 3.5" marker-end="url(#arrowHead)"/>
+  <line x1="540" y1="381" x2="540" y2="397" stroke="#E6C78A" stroke-opacity="0.65" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <line x1="540" y1="421" x2="540" y2="431" stroke="#E6C78A" stroke-opacity="0.75" stroke-width="1.5" marker-end="url(#arrowHead)"/>
+  <line x1="884" y1="381" x2="884" y2="431" stroke="#E6C78A" stroke-opacity="0.65" stroke-width="1.5" stroke-dasharray="3.5 3.5" marker-end="url(#arrowHead)"/>
+
+  <!-- Layer 3 Header Pill -->
+  <line x1="36" y1="409" x2="366" y2="409" stroke="#E6C78A" stroke-opacity="0.2" stroke-width="1"/>
+  <line x1="714" y1="409" x2="1044" y2="409" stroke="#E6C78A" stroke-opacity="0.2" stroke-width="1"/>
+  <rect x="374" y="398" width="332" height="22" rx="11" fill="#13223B" stroke="#E6C78A" stroke-opacity="0.32" stroke-width="1"/>
+  <text x="540" y="413" text-anchor="middle" class="f-mono" font-size="10" font-weight="600" fill="#D8B779" letter-spacing="0.9">03 · COMPANION &amp; MEMORY SPACES</text>
+
+  <!-- Layer 3 Cards (y=438, h=98) -->
+  <!-- Card 3.1 -->
+  <rect x="36" y="438" width="320" height="98" rx="12" fill="url(#cardBg)" stroke="#8BA5CE" stroke-opacity="0.28" stroke-width="1"/>
+  <text x="52" y="463" class="f-sans" font-size="14" font-weight="700" fill="#F4EFE4">情感数字人 &amp; 播报优化</text>
+  <text x="52" y="481" class="f-mono" font-size="10" fill="#8EA6C8">/demo · /api/tts (CosyVoice / MiMo)</text>
+  <text x="52" y="503" class="f-sans" font-size="11.5" fill="#A9BAD4">优化分句与播报时序，解决字幕闪现与语音</text>
+  <text x="52" y="521" class="f-sans" font-size="11.5" fill="#A9BAD4">停顿问题，支持多音色朗读验证</text>
+
+  <!-- Card 3.2 -->
+  <rect x="380" y="438" width="320" height="98" rx="12" fill="url(#cardBg)" stroke="#8BA5CE" stroke-opacity="0.28" stroke-width="1"/>
+  <text x="396" y="463" class="f-sans" font-size="14" font-weight="700" fill="#F4EFE4">星云记忆回廊</text>
+  <text x="396" y="481" class="f-mono" font-size="10" fill="#8EA6C8">/gallery · IndexedDB Local Store</text>
+  <text x="396" y="503" class="f-sans" font-size="11.5" fill="#A9BAD4">在星云回廊重读每张照片与过往对话，按</text>
+  <text x="396" y="521" class="f-sans" font-size="11.5" fill="#A9BAD4">时间脉络回味珍贵瞬间与当时的旋律</text>
+
+  <!-- Card 3.3 -->
+  <rect x="724" y="438" width="320" height="98" rx="12" fill="url(#cardBg)" stroke="#8BA5CE" stroke-opacity="0.28" stroke-width="1"/>
+  <text x="740" y="463" class="f-sans" font-size="14" font-weight="700" fill="#F4EFE4">情绪曲线 &amp; 时间胶囊</text>
+  <text x="740" y="481" class="f-mono" font-size="10" fill="#8EA6C8">/mood · /capsule</text>
+  <text x="740" y="503" class="f-sans" font-size="11.5" fill="#A9BAD4">可视化追踪近 8 次情绪曲线与温和陪伴建议，</text>
+  <text x="740" y="521" class="f-sans" font-size="11.5" fill="#A9BAD4">将照片、声音与文字封存寄给未来</text>
+</svg>
