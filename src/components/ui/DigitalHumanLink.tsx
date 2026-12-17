@@ -14,7 +14,7 @@ export default function DigitalHumanLink() {
         <path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z" />
         <path d="M6 21v-2a6 6 0 0 1 12 0v2" />
       </svg>
-      Emotional Guide
+      情感数字人
     </Link>
   )
 }

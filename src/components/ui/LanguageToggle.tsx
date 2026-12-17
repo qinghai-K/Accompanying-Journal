@@ -24,7 +24,7 @@ export default function LanguageToggle() {
             : 'text-white/25 hover:text-white/50',
         ].join(' ')}
       >
-        Chinese
+        中文
       </button>
       <span className="h-3 w-px bg-white/10" />
       <button
@@ -37,7 +37,7 @@ export default function LanguageToggle() {
             : 'text-white/25 hover:text-white/50',
         ].join(' ')}
       >
-        EN
+        英文
       </button>
     </div>
   )

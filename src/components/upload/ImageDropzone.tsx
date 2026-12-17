@@ -60,7 +60,7 @@ export default function ImageDropzone() {
       {loading ? (
         <div className="flex items-center gap-2">
           <div className="h-3.5 w-3.5 rounded-full border-2 border-blue-400/70 border-t-transparent animate-spin" />
-          <span className="text-[11px] text-white/40">Generating stardust...</span>
+          <span className="text-[11px] text-white/40">正在生成星尘...</span>
         </div>
       ) : hasImage ? (
         <div className="flex items-center gap-2">
@@ -69,7 +69,7 @@ export default function ImageDropzone() {
               d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
           </svg>
           <span className="text-[11px] tracking-wide">
-            {imageSource === 'uploaded' ? 'Change Image' : 'Custom Image'}
+            {imageSource === 'uploaded' ? '更换照片' : '上传照片'}
           </span>
         </div>
       ) : (
@@ -79,7 +79,7 @@ export default function ImageDropzone() {
               d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
           </svg>
           <span className="text-xs text-white/40">
-            {dragging ? 'Release to upload' : 'Upload Your Photo'}
+            {dragging ? '松开以上传' : '上传照片'}
           </span>
           <span className="text-[10px] text-white/20">JPG / PNG / WebP</span>
         </>

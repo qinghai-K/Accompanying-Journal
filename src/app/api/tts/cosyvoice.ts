@@ -3,7 +3,7 @@ import path from 'path'
 import { NextResponse } from 'next/server'
 
 const COSYVOICE_BASE_URL = process.env.COSYVOICE_BASE_URL ?? 'http://127.0.0.1:50002'
-const DEFAULT_ZERO_SHOT_PROMPT = path.join('D:', 'Cosyvoice', 'asset', 'zero_shot_prompt.wav')
+const DEFAULT_ZERO_SHOT_PROMPT = process.env.COSYVOICE_PROMPT_PATH || path.resolve('private', 'prompt.wav')
 const SAMPLE_RATE = 24000
 const CHANNELS = 1
 const BITS_PER_SAMPLE = 16
@@ -34,7 +34,7 @@ async function readPromptAudio(input?: string) {
     return Buffer.from(base64, 'base64')
   }
 
-  return fs.readFile(input)
+  throw new Error('Provide a WAV data URL instead of a local file path')
 }
 
 function stripSpeechOnlyText(text: string) {

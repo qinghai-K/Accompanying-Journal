@@ -38,10 +38,10 @@ export default function SaveButton() {
   }, [state])
 
   const label =
-    state === 'saving' ? 'Saving...' :
-    state === 'saved' ? 'Saved' :
-    state === 'empty' ? 'Nothing to save' :
-    'Save'
+    state === 'saving' ? '保存中...' :
+    state === 'saved' ? '已保存' :
+    state === 'empty' ? '暂无可保存内容' :
+    '保存'
 
   return (
     <>
@@ -86,9 +86,9 @@ export default function SaveButton() {
               <div className="absolute left-1/2 top-1/2 h-24 w-px origin-top bg-gradient-to-b from-emerald-200/0 via-emerald-200/50 to-emerald-200/0 animate-[pinNeedle_1800ms_cubic-bezier(.2,.8,.2,1)_both]" />
             </div>
             <div className="rounded-full border border-emerald-200/25 bg-black/75 px-5 py-2 text-center backdrop-blur-xl animate-[pinLabel_2600ms_ease_both]">
-              <div className="text-[9px] font-mono tracking-[0.18em] text-emerald-200/55">Pinned at</div>
+              <div className="text-[9px] font-mono tracking-[0.18em] text-emerald-200/55">已钉入</div>
               <div className="mt-1 text-sm font-light tracking-[0.18em] text-white/80">
-                {new Date(pinnedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}
+                {new Date(pinnedAt).toLocaleDateString('zh-CN', { month: 'long', day: 'numeric' })}
               </div>
             </div>
           </div>

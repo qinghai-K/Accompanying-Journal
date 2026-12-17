@@ -24,7 +24,7 @@ async function resizeImageToDataUrl(src: string, maxW: number, quality: number):
       ctx.drawImage(img, 0, 0, w, h)
       resolve(canvas.toDataURL('image/jpeg', quality))
     }
-    img.onerror = reject
+    img.onerror = () => reject(new Error(`Image resize failed: ${src.slice(0, 80)}`))
     img.src = src
   })
 }
@@ -48,7 +48,7 @@ async function makeParticleSource(src: string, maxW = 1440): Promise<string> {
       ctx.drawImage(img, 0, 0, w, h)
       resolve(canvas.toDataURL('image/jpeg', 0.94))
     }
-    img.onerror = reject
+    img.onerror = () => reject(new Error(`Particle image load failed: ${src.slice(0, 80)}`))
     img.src = src
   })
 }
@@ -59,7 +59,7 @@ async function blobUrlToBase64(blobUrl: string): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader()
     reader.onload = () => resolve(reader.result as string)
-    reader.onerror = reject
+    reader.onerror = () => reject(new Error('Failed to convert uploaded image blob to base64'))
     reader.readAsDataURL(blob)
   })
 }

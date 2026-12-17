@@ -22,7 +22,7 @@ export default function CapsuleLink() {
         <path d="M8 21v-5c0-1.2.6-2.3 1.6-3L12 11.5l2.4 1.5A3.6 3.6 0 0 1 16 16v5" />
         <path d="M6 21h12" />
       </svg>
-      Memory Capsule
+      时间胶囊
     </Link>
   )
 }

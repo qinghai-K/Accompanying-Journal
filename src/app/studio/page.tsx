@@ -42,9 +42,9 @@ export default function HomePage() {
       <div className="absolute top-6 left-6 z-10 flex flex-col gap-2">
         <div className="pointer-events-none">
           <h1 className="text-white/60 text-base font-light tracking-[0.25em] uppercase">
-            Emo Note
+            情感记忆
           </h1>
-          <p className="text-white/20 text-[10px] tracking-[0.2em] mt-0.5">Stardust Memory</p>
+          <p className="text-white/20 text-[10px] tracking-[0.2em] mt-0.5">星尘记忆</p>
         </div>
         <div className="pointer-events-auto">
           <LanguageToggle />
@@ -96,7 +96,7 @@ export default function HomePage() {
           className="button button-sm h-11 tracking-[0.08em]"
         >
           <span className="text-lg leading-none">&lt;</span>
-          Back
+          返回
         </Link>
       </div>
 

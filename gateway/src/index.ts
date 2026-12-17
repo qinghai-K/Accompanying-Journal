@@ -53,7 +53,7 @@ wss.on('connection', (ws: WebSocket) => {
   })
 })
 
-httpServer.listen(PORT, () => {
+httpServer.listen(PORT, '127.0.0.1', () => {
   console.log(`[gateway] listening on ws://127.0.0.1:${PORT}`)
   console.log(`[gateway] health -> http://127.0.0.1:${PORT}/health`)
 })

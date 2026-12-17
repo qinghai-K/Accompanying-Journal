@@ -1,139 +1,65 @@
-# Emo Note
+![Emo Note · 让记忆回应你。星尘汇成暮色中的山谷，一轮落日悬在山脊上。](docs/assets/cover.jpg)
 
-Emo Note is a memory companion built with Next.js. The idea is simple: a photo, a short voice message, or a song can become part of a small emotional memory space. The app turns uploaded photos into particle scenes, lets the user talk with a companion, saves memories into a gallery, and includes a music radio and a small companion garden.
+<p align="center">
+  <strong>Emo Note · 一本可以听、可以聊的影像日记</strong>
+</p>
+<p align="center">
+  <a href="#在本地体验">快速开始</a> · <a href="docs/design.md">设计与实现</a> · <a href="docs/setup.md">服务配置</a> · <a href="docs/README.en.md">English</a>
+</p>
 
-This is a course project prototype, so most data is kept locally in the browser. External AI, speech, music, and digital-human services need their own API keys.
+## 从一张照片开始
 
-## What is inside
+翻到那张落日的照片，你还记得当时耳机里放的歌吗？在 Emo Note 里，选一首歌，讲讲那天发生的事，把这段对话留在照片旁边。
 
-- **Main memory room**: upload a photo, generate a 3D particle scene, and talk with the assistant.
-- **Memory gallery**: review saved memories, images, diary text, and conversation records.
-- **Memory garden**: talk with a small companion character, upload a photo reference, and optionally use a voice sample with CosyVoice.
-- **Moonbeat music radio**: search songs, load playlists, play music, and show lyrics through NetEase Cloud Music routes.
-- **Digital human entry**: connects to Xingyun SDK settings when credentials are available.
-- **Mood and capsule pages**: simple mood review and future-memory capsule flows.
-- **Voice flow**: microphone capture, ASR, streaming chat, and TTS playback.
+![创作室实机画面。照片化作粒子，右侧展开 Moonbeat 音乐电台。](docs/assets/studio.jpg)
 
-## Tech stack
+**照片变成星尘。** 上传照片，画面会沿着人物和景物的轮廓散开。打字或说出当时的故事，保存后可以在记忆回廊里重读这段对话。
 
-- Next.js App Router
-- React and TypeScript
-- Three.js, React Three Fiber, Drei
-- Zustand for client state
-- DashScope-compatible LLM and vision routes
-- MIMO TTS and local CosyVoice clone route
-- NetEase Cloud Music API / CLI integration
-- A small WebSocket gateway for voice interaction
+**给这一页选首歌。** 打开右侧的 Moonbeat，输入「想听点适合傍晚坐车回家时听的歌」。电台先选一首歌，再用一两句话解释为什么推荐它。没有音乐服务授权时，界面会使用示例曲目。
 
-## Project structure
+## 同一场演出，四种心情
 
-```text
-src/app              Pages and API routes
-src/components       UI, 3D scenes, music, garden, gallery, voice controls
-src/hooks            Upload and first-reply flows
-src/lib              Image, math, NetEase, quality and layout helpers
-src/services         Audio capture, gateway client, TTS and voice orchestration
-src/stores           Zustand stores
-src/workers          AudioWorklet processor
-gateway              Local WebSocket gateway
-public               Static assets, workers and 3D models
-scripts              Local startup scripts
-```
+「明天要上台了，我有点紧张，也担心自己会忘词。」
 
-## Run locally
+情绪追踪把每次记录放回前后的语境里。下面这条曲线的前三个点是内置示例，后四个点来自一次实际测试。把演出前的紧张、排练后的疲惫、对朋友的感谢和谢幕时的开心依次输入，能看到曲线先落下，再慢慢回升。
 
-Install dependencies:
+![情绪追踪实机画面。四条虚构演出日记经本地关键词模式计算，趋势由低转高。](docs/assets/trace.jpg)
 
-```bash
-npm install
-cd gateway
-npm install
-cd ..
-```
+这组示例使用本地关键词模式。分数帮助回看记录，不能用于心理评估。[试一遍相同的四句话，看看曲线如何生成 →](docs/design.md#复现演出日记)
 
-Create `.env.local` from the example file:
+## 在本地体验
 
-```bash
-cp .env.local.example .env.local
-```
+推荐使用 Node.js 24 与 npm。在终端运行以下命令，无需填写密钥就能试用粒子画面、记忆花园和情绪追踪。
 
-Then fill in the keys you need. The app can open without every service configured, but speech, image analysis, music login, and the digital human page depend on their own services.
-
-Real API keys, local `.env.local` files, and NetEase login data are not included in this repository.
-
-Start the web app and gateway together:
-
-```bash
-npm run dev:all
-```
-
-Or start only the web app:
-
-```bash
+```sh
+git clone https://github.com/qinghai-K/Accompanying-Journal.git
+cd Accompanying-Journal
+npm ci --ignore-scripts
 npm run dev
 ```
 
-Open:
+打开 [创作室](http://127.0.0.1:3000/studio) 查看粒子照片，进入 [情绪追踪](http://127.0.0.1:3000/mood) 输入一句话，或去 [记忆花园](http://127.0.0.1:3000/garden) 逛逛。要体验语音网关、模型对话、数字人和音乐播放，请先看 [服务配置](docs/setup.md)。
 
-```text
-http://localhost:3000
-```
+<details>
+<summary><strong>再看两处场景 · 入口与记忆花园</strong></summary>
 
-On Windows, `start-emo-note.bat` can be used for the local demo setup. It clears the old Next.js cache, starts the gateway, tries to start the local CosyVoice service, and opens the app.
+**入口**　从一张照片、一段对话，或一则写给未来的留言开始。
 
-## Environment variables
+![Emo Note 首页与六个入口](docs/assets/home.jpg)
 
-The project reads these from `.env.local`.
+**记忆花园**　在 3D 场景里设定陪伴角色，坐下来聊几句。
 
-```text
-DASHSCOPE_API_KEY=
-DASHSCOPE_BASE_URL=https://dashscope.aliyuncs.com
-DASHSCOPE_COMPATIBLE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
+![记忆花园的 3D 角色与聊天窗口](docs/assets/garden.jpg)
 
-NEXT_PUBLIC_GATEWAY_WS_URL=ws://127.0.0.1:8080
+</details>
 
-NEXT_PUBLIC_XINGYUN_APP_ID=
-XINGYUN_APP_SECRET=
-NEXT_PUBLIC_XINGYUN_SDK_URL=
-NEXT_PUBLIC_XINGYUN_GATEWAY_SERVER=
+## 工程导览
 
-NETEASE_MUSIC_BASE_URL=https://openapi.music.163.com
-NETEASE_MUSIC_APP_ID=
-NETEASE_MUSIC_APP_SECRET=
-NETEASE_MUSIC_REDIRECT_URI=http://localhost:3000
-NETEASE_MUSIC_ACCESS_TOKEN=
-```
+| 想了解的功能 | 从这里读代码 |
+| --- | --- |
+| 照片如何变成粒子 | [像素采样](src/lib/image/processImageToParticles.ts) · [Three.js 渲染](src/components/three/ParticleCloud.tsx) |
+| 语音如何衔接对话 | [录音与流式回复](src/services/voiceOrchestrator.ts) · [WebSocket 会话](gateway/src/session.ts) |
+| Moonbeat 如何选歌 | [候选曲目与推荐理由](src/app/api/moonbeat/route.ts) · [播放队列](src/components/music/MoonbeatSidebar.tsx) |
+| 情绪曲线如何更新 | [分类与备用逻辑](src/app/api/mood/analyze/route.ts) · [来源权重与时间平滑](src/lib/mood/fusion.ts) |
 
-CosyVoice is optional. By default the app looks for it at:
-
-```text
-http://127.0.0.1:50002
-```
-
-The local route used by the app is `/api/tts`; when a garden voice sample is provided, it sends the request to the local CosyVoice clone endpoint.
-
-## Useful scripts
-
-```bash
-npm run dev        # start Next.js
-npm run gateway    # start the voice WebSocket gateway
-npm run dev:all    # start both
-npm run build      # production build check
-npm run clean      # remove .next
-```
-
-## Main routes
-
-```text
-/             Main memory room
-/studio       Photo, voice and memory creation page
-/gallery      Memory gallery
-/garden       Companion garden
-/demo         Digital human page
-/capsule      Future memory capsule
-/mood         Mood review
-```
-
-## Notes
-
-This project is for memory recording and emotional interaction experiments. It is not a medical tool. Voice cloning should only be used with permission from the person whose voice is being used.
+这是供本机体验的原型。情绪页和时间胶囊使用演示数据，刷新会重置。启用外部服务前，请阅读 [数据保存与隐私说明](docs/setup.md#数据保存与隐私)。

@@ -14,7 +14,7 @@ Your reply must:
 5. Keep it to one to three sentences, suitable for voice playback.
 
 Do not say "I see..." or "This image shows...".
-Always reply in English.`
+Always reply in Simplified Chinese unless the user explicitly asks for another language.`
 
 export async function POST(req: NextRequest) {
   if (!API_KEY) {
@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
             role: 'user',
             content: [
               { type: 'image_url', image_url: { url: imageUrl } },
-              { type: 'text', text: 'Look at this photo and speak first.' },
+              { type: 'text', text: '\u8bf7\u770b\u8fd9\u5f20\u7167\u7247\uff0c\u7136\u540e\u7528\u4e2d\u6587\u5148\u6e29\u67d4\u5730\u5f00\u53e3\u3002' },
             ],
           },
         ],

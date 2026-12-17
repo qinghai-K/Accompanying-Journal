@@ -71,7 +71,7 @@ async function pickNetEaseTrack(prompt: string): Promise<PickedTrack> {
 }
 
 async function askBrain(prompt: string, track: Track) {
-  const fallback = `I understand the scene. Start with ${track.title} by ${track.artist}. ${track.cue}`
+  const fallback = `\u6211\u61c2\u8fd9\u4e2a\u6c1b\u56f4\u3002\u5148\u542c ${track.artist} \u7684\u300a${track.title}\u300b\u5427\uff0c${track.cue}`
   if (!API_KEY) return fallback
 
   try {
@@ -86,7 +86,7 @@ async function askBrain(prompt: string, track: Track) {
         messages: [
           {
             role: 'system',
-            content: 'You are Moonbeat, a concise late-night music radio assistant. Reply in English. Recommend one song from the candidate and explain why in one or two short sentences. Do not mention implementation details. Keep song and artist names unchanged.',
+            content: 'You are Moonbeat, a concise late-night music radio assistant. Reply in Simplified Chinese unless the user explicitly asks for another language. Recommend one song from the candidate and explain why in one or two short sentences. Do not mention implementation details. Keep song and artist names unchanged.',
           },
           {
             role: 'user',

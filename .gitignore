@@ -1,21 +1,47 @@
-# Dependencies
+# Web app & gateway
 node_modules/
-gateway/node_modules/
-
-# Next.js
 .next/
 out/
 dist/
 build/
 *.tsbuildinfo
 next-env.d.ts
+.vercel/
 
-# Environment
+# Only checked-in templates are public
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.local.example
+!gateway/.env.example
+.npmrc
+*.key
+*.pem
+*.p12
+*.pfx
+private/
+secrets/
+cookies*.txt
+cookies*.json
 
-# Local logs and temporary files
+# Local emotion model and Python environments
+multilingual-emotion-classification/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.safetensors
+*.onnx
+*.pt
+*.pth
+
+# Voice samples, screen recordings and local working files
+*.wav
+*.mp3
+*.m4a
+*.webm
+*.mp4
+*.zip
+*.7z
 *.log
 *.err
 *.out
@@ -25,11 +51,14 @@ outputs/
 .tmp-*/
 .codex*/
 .codex_*/
+.upload-*/
+.claude/
+.netease_docs/
 garden-check.png
 garden-cdp-check.png
-tmp-cosy-test.wav
+*.docx
 
-# Editor and OS files
+# Editors and OS
 .vscode/
 .idea/
 Thumbs.db

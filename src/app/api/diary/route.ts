@@ -13,9 +13,9 @@ Requirements:
 3. Unfold naturally from the memory or feeling triggered by the image.
 4. Use delicate, natural language with a slight literary quality, but never overwrought.
 5. Do not write a poem or an essay.
-6. Keep it around 80 to 120 English words.
+6. Keep it around 120 to 180 Chinese characters.
 7. Do not add a date, title, or signature.
-Always write in English.`
+Always write in Simplified Chinese unless the user explicitly asks for another language.`
 
 export async function POST(req: NextRequest) {
   if (!API_KEY) {
@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
 - Memory tone: ${insight.memoryTone ?? ''}
 - Diary seed: ${insight.diarySeed ?? ''}
 
-Please write an emotional diary entry based on the above.`
+Please write an emotional diary entry in Simplified Chinese based on the above.`
 
   const abort = new AbortController()
   const timeout = setTimeout(() => abort.abort(), 30000)

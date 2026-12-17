@@ -22,7 +22,7 @@ export default function GardenLink() {
         <path d="M9 8h.01" />
         <path d="M15 8h.01" />
       </svg>
-      Companion Garden
+      记忆花园
     </Link>
   )
 }

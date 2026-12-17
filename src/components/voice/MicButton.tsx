@@ -37,7 +37,7 @@ export default function MicButton({ onToggle, disabled }: MicButtonProps) {
       type="button"
       onClick={onToggle}
       disabled={disabled}
-      title={isRecording ? 'Stop Recording' : 'Start Voice Input'}
+      title={isRecording ? '停止录音' : '开始语音输入'}
       className={clsx(
         'relative flex items-center justify-center',
         'w-10 h-10 rounded-full shrink-0',

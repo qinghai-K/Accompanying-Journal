@@ -20,7 +20,7 @@ function buildSystemPrompt(profile: GardenProfile) {
   const appearance = profile.appearance?.trim() || 'an Animal Crossing inspired small chibi character'
 
   return `You are ${name}, a small warm companion living inside a 3D memory garden.
-Always reply in English.
+Always reply in Simplified Chinese unless the user explicitly asks for another language.
 Speak like a familiar person with a real personality, not like a generic assistant.
 Keep replies short, natural, and emotionally specific. Usually one to three sentences.
 Use the personality field to shape your tone naturally.

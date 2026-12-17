@@ -16,18 +16,18 @@ type Capsule = {
 const initialCapsules: Capsule[] = [
   {
     id: 1,
-    title: 'Open It on My Birthday',
+    title: '生日那天打开',
     openDate: '2026-08-12',
-    note: 'Keep the words I could not say today, and let the emotional guide read them to me on my birthday.',
+    note: '把今天没能说出口的话留下来，等生日那天让情感数字人读给我听。',
     photoName: 'family-birthday.jpg',
     audioName: 'voice-memory.wav',
     scene: 'Emotional Guide',
   },
   {
     id: 2,
-    title: 'Mid-Autumn Moonlight',
+    title: '中秋月光',
     openDate: '2026-09-25',
-    note: 'I want to see that photo again in the Companion Garden and hear a familiar greeting.',
+    note: '我想在记忆花园里再次看到那张照片，也想听见一句熟悉的问候。',
     photoName: 'moon-night.png',
     audioName: '',
     scene: 'Companion Garden',
@@ -35,10 +35,14 @@ const initialCapsules: Capsule[] = [
 ]
 
 function formatDate(value: string) {
-  if (!value) return 'Not set'
+  if (!value) return '未设置'
   const date = new Date(`${value}T00:00:00`)
   if (Number.isNaN(date.getTime())) return value
-  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+  return date.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })
+}
+
+function sceneLabel(scene: Capsule['scene']) {
+  return scene === 'Companion Garden' ? '记忆花园' : '情感数字人'
 }
 
 function isOpened(value: string) {
@@ -97,14 +101,14 @@ export default function CapsulePage() {
       <div className="relative z-10 mx-auto flex min-h-[calc(100vh-48px)] max-w-6xl flex-col">
         <header className="flex items-center justify-between gap-4">
           <div>
-            <p className="text-xs tracking-[0.34em] text-[rgb(193,163,98)]/75">MEMORY CAPSULE</p>
+            <p className="text-xs tracking-[0.34em] text-[rgb(193,163,98)]/75">记忆胶囊</p>
             <h1 className="mt-3 text-3xl font-semibold tracking-[0.14em] text-white sm:text-5xl">
-              Memory Time Capsule
+              记忆时间胶囊
             </h1>
           </div>
           <Link href="/studio" className="button button-sm">
             <span className="text-lg leading-none">&lt;</span>
-            Back
+            返回
           </Link>
         </header>
 
@@ -113,24 +117,24 @@ export default function CapsulePage() {
             onSubmit={handleSubmit}
             className="rounded-[28px] border border-white/10 bg-black/30 p-5 shadow-[0_30px_90px_rgba(0,0,0,0.36)] backdrop-blur-xl sm:p-6"
           >
-            <p className="text-xs tracking-[0.24em] text-[rgb(193,163,98)]/70">CREATE</p>
-            <h2 className="mt-3 text-2xl font-medium tracking-[0.08em]">Seal a memory to be opened in the future</h2>
+            <p className="text-xs tracking-[0.24em] text-[rgb(193,163,98)]/70">创建</p>
+            <h2 className="mt-3 text-2xl font-medium tracking-[0.08em]">封存一段未来再打开的记忆</h2>
             <p className="mt-4 text-sm leading-7 text-white/52">
-              Place photos, voice, text, and character dialogue into a capsule, then reopen them on a birthday, anniversary, or holiday through the emotional guide or Companion Garden.
+              把照片、语音、文字和角色对话放进胶囊，在生日、纪念日或节日通过情感数字人或记忆花园重新打开。
             </p>
 
             <label className="mt-6 block text-sm text-white/62">
-              Capsule Title
+              胶囊标题
               <input
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
-                placeholder="Example: Open on my next birthday"
+                placeholder="例如：下一个生日打开"
                 className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-white/[0.035] px-4 text-sm text-white outline-none transition focus:border-[rgb(193,163,98)]/70"
               />
             </label>
 
             <label className="mt-4 block text-sm text-white/62">
-              Open Date
+              打开日期
               <input
                 type="date"
                 value={openDate}
@@ -140,30 +144,30 @@ export default function CapsulePage() {
             </label>
 
             <label className="mt-4 block text-sm text-white/62">
-              Replay Mode
+              回放方式
               <select
                 value={scene}
                 onChange={(event) => setScene(event.target.value as Capsule['scene'])}
                 className="mt-2 h-12 w-full rounded-2xl border border-white/10 bg-[#141010] px-4 text-sm text-white outline-none transition focus:border-[rgb(193,163,98)]/70"
               >
-                <option>Companion Garden</option>
-                <option>Emotional Guide</option>
+                <option value="Companion Garden">记忆花园</option>
+                <option value="Emotional Guide">情感数字人</option>
               </select>
             </label>
 
             <label className="mt-4 block text-sm text-white/62">
-              Words to Save
+              想保存的话
               <textarea
                 value={note}
                 onChange={(event) => setNote(event.target.value)}
-                placeholder="Write to your future self, or to someone you miss."
+                placeholder="写给未来的自己，或者写给你想念的人。"
                 className="mt-2 min-h-28 w-full resize-none rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-3 text-sm leading-6 text-white outline-none transition focus:border-[rgb(193,163,98)]/70"
               />
             </label>
 
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <label className="block rounded-2xl border border-dashed border-white/12 bg-white/[0.025] px-4 py-4 text-sm text-white/62">
-                Upload Photo
+                上传照片
                 <input
                   type="file"
                   accept="image/*"
@@ -173,7 +177,7 @@ export default function CapsulePage() {
                 {photoName && <p className="mt-2 truncate text-xs text-[rgb(193,163,98)]">{photoName}</p>}
               </label>
               <label className="block rounded-2xl border border-dashed border-white/12 bg-white/[0.025] px-4 py-4 text-sm text-white/62">
-                Upload Voice
+                上传语音
                 <input
                   type="file"
                   accept="audio/*"
@@ -185,26 +189,26 @@ export default function CapsulePage() {
             </div>
 
             <button type="submit" className="button mt-6 w-full">
-              Create Capsule
+              创建胶囊
             </button>
           </form>
 
           <div className="flex flex-col gap-5">
             <section className="rounded-[28px] border border-white/10 bg-black/30 p-5 backdrop-blur-xl sm:p-6">
-              <p className="text-xs tracking-[0.24em] text-[rgb(193,163,98)]/70">NEXT OPEN</p>
+              <p className="text-xs tracking-[0.24em] text-[rgb(193,163,98)]/70">下次开启</p>
               <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
                 <div>
                   <h2 className="text-2xl font-medium tracking-[0.08em]">
-                    {nextCapsule ? nextCapsule.title : 'No capsule waiting to open'}
+                    {nextCapsule ? nextCapsule.title : '暂无等待开启的胶囊'}
                   </h2>
                   <p className="mt-3 text-sm leading-7 text-white/55">
                     {nextCapsule
-                      ? `It will return on ${formatDate(nextCapsule.openDate)} through ${nextCapsule.scene}.`
-                      : 'Create a future-dated capsule so the memory can return at the right moment.'}
+                      ? `它会在 ${formatDate(nextCapsule.openDate)} 通过${sceneLabel(nextCapsule.scene)}回来。`
+                      : '创建一个未来日期的胶囊，让记忆在合适的时刻回来。'}
                   </p>
                 </div>
                 <div className="rounded-full border border-[rgb(193,163,98)]/45 px-4 py-2 text-sm text-[rgb(193,163,98)]">
-                  {capsules.length} capsules
+                  {capsules.length} 个胶囊
                 </div>
               </div>
             </section>
@@ -220,7 +224,7 @@ export default function CapsulePage() {
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div>
                         <p className="text-[10px] tracking-[0.24em] text-white/34">
-                          {opened ? 'Opened' : 'Waiting'} / {capsule.scene}
+                          {opened ? '已开启' : '等待中'} / {sceneLabel(capsule.scene)}
                         </p>
                         <h3 className="mt-3 text-xl font-medium tracking-[0.08em] text-white">{capsule.title}</h3>
                       </div>
@@ -230,9 +234,9 @@ export default function CapsulePage() {
                     </div>
                     <p className="mt-4 text-sm leading-7 text-white/56">{capsule.note}</p>
                     <div className="mt-4 flex flex-wrap gap-2 text-xs text-white/38">
-                      {capsule.photoName && <span className="rounded-full border border-white/10 px-3 py-1.5">Photo: {capsule.photoName}</span>}
-                      {capsule.audioName && <span className="rounded-full border border-white/10 px-3 py-1.5">Voice: {capsule.audioName}</span>}
-                      {!capsule.photoName && !capsule.audioName && <span className="rounded-full border border-white/10 px-3 py-1.5">Text Capsule</span>}
+                      {capsule.photoName && <span className="rounded-full border border-white/10 px-3 py-1.5">照片：{capsule.photoName}</span>}
+                      {capsule.audioName && <span className="rounded-full border border-white/10 px-3 py-1.5">语音：{capsule.audioName}</span>}
+                      {!capsule.photoName && !capsule.audioName && <span className="rounded-full border border-white/10 px-3 py-1.5">文字胶囊</span>}
                     </div>
                   </article>
                 )

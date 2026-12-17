@@ -14,6 +14,10 @@ export const useLangStore = create<LangStore>()(
       lang: 'zh',
       setLang: (l) => set({ lang: l }),
     }),
-    { name: 'emo-note-lang' },
+    {
+      name: 'emo-note-lang',
+      version: 1,
+      migrate: () => ({ lang: 'zh' }),
+    },
   ),
 )

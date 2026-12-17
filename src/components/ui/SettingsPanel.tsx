@@ -24,7 +24,7 @@ export default function SettingsPanel() {
       {/* Section */}
       <button
         onClick={() => setOpen((v) => !v)}
-        aria-label="Settings"
+        aria-label="设置"
         className={[
           'flex items-center justify-center w-8 h-8 rounded-lg',
           'border transition-all duration-200',

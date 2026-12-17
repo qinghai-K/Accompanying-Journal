@@ -4,39 +4,39 @@ import GLSLHills from '@/components/home/GLSLHills'
 const entries = [
   {
     href: '/studio',
-    eyebrow: 'STUDIO',
-    title: 'Emotional Studio',
-    description: 'Upload photos, talk by voice, and save the feeling of the moment.',
+    eyebrow: '创作',
+    title: '情感主页面',
+    description: '上传照片、语音对话，并保存当下的情绪记忆。',
   },
   {
     href: '/gallery',
-    eyebrow: 'MEMORY',
-    title: 'Memory Gallery',
-    description: 'Let photos drift through the nebula and rediscover those moments.',
+    eyebrow: '回廊',
+    title: '记忆回廊',
+    description: '让照片在星云中漂浮，重新遇见那些重要瞬间。',
   },
   {
     href: '/demo',
-    eyebrow: 'GUIDE',
-    title: 'Emotional Guide',
-    description: 'Responds with voice and expression for more natural companionship.',
+    eyebrow: '数字人',
+    title: '情感数字人',
+    description: '用语音和表情回应，让陪伴更自然。',
   },
   {
     href: '/garden',
-    eyebrow: 'GARDEN',
-    title: 'Companion Garden',
-    description: 'Customize a memorable character inside a warm 3D scene.',
+    eyebrow: '花园',
+    title: '记忆花园',
+    description: '在温暖的 3D 场景里定制专属陪伴角色。',
   },
   {
     href: '/mood',
-    eyebrow: 'MOOD',
-    title: 'Mood Trace',
-    description: 'Track emotional changes and generate gentle healing suggestions.',
+    eyebrow: '情绪',
+    title: '情绪追踪',
+    description: '记录情绪变化，并生成温和的陪伴建议。',
   },
   {
     href: '/capsule',
-    eyebrow: 'CAPSULE',
-    title: 'Memory Capsule',
-    description: 'Seal photos, voice, and words until a future day.',
+    eyebrow: '胶囊',
+    title: '时间胶囊',
+    description: '把照片、声音和文字封存到未来某一天。',
   },
 ]
 
@@ -48,24 +48,24 @@ export default function PortalPage() {
       <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.28),rgba(0,0,0,0.04)_42%,rgba(0,0,0,0.70)_100%)]" />
 
       <header className="absolute left-6 right-6 top-6 z-10 flex items-center justify-between text-[11px] tracking-[0.24em] text-white/45">
-        <span>EMO NOTE</span>
-        <span className="hidden sm:inline">MEMORY / VOICE / MUSIC / AVATAR</span>
+        <span>情感记忆</span>
+        <span className="hidden sm:inline">记忆 / 语音 / 音乐 / 数字人</span>
       </header>
 
       <section className="relative z-10 flex min-h-screen flex-col items-center justify-start px-5 pb-8 pt-28 text-center sm:justify-center sm:pb-48 sm:pt-24">
-        <p className="mb-5 text-xs tracking-[0.42em] text-[rgb(193,163,98)]/80">STARDUST MEMORY SYSTEM</p>
+        <p className="mb-5 text-xs tracking-[0.42em] text-[rgb(193,163,98)]/80">星尘记忆系统</p>
         <h1 className="w-full max-w-[min(1160px,calc(100vw-2rem))] text-[clamp(2.55rem,11vw,4.9rem)] font-semibold leading-[1.02] tracking-[0.025em] text-white sm:whitespace-nowrap sm:text-[clamp(3.5rem,7vw,6.6rem)] sm:leading-[0.98] sm:tracking-[0.045em]">
-          Let Memories Echo
+          让记忆回应你
         </h1>
         <p className="mt-7 max-w-2xl text-sm leading-7 tracking-[0.16em] text-white/54 sm:text-base">
-          Upload a photo, leave a voice, and let important people, music, and feelings keep answering through stardust.
+          上传一张照片，留下一段声音，让重要的人、音乐和情绪在星尘中继续回应你。
         </p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <Link href="/studio" className="button">
-            Enter Studio
+            进入主页面
           </Link>
           <Link href="/gallery" className="button">
-            Open Memory Gallery
+            打开记忆回廊
           </Link>
         </div>
       </section>

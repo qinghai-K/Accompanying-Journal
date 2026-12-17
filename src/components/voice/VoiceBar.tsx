@@ -77,7 +77,7 @@ export default function VoiceBar() {
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="type here..."
+          placeholder="在这里输入..."
           disabled={isBusy || isRecording}
           className={clsx(
             'flex-1 bg-transparent outline-none',

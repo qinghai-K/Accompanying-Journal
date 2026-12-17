@@ -40,29 +40,29 @@ export default function ControlPanel() {
   return (
     <div className="flex max-h-[76vh] w-72 flex-col gap-3 overflow-y-auto rounded-lg border border-white/10 bg-black/55 p-4 shadow-2xl backdrop-blur-md">
       <div className="space-y-0.5 font-mono text-[11px] text-white/35">
-        <div>particles: {particleData?.count.toLocaleString() ?? '-'}</div>
-        {imageSize && <div>image: {imageSize.w} x {imageSize.h}</div>}
+        <div>粒子数：{particleData?.count.toLocaleString() ?? '-'}</div>
+        {imageSize && <div>图像：{imageSize.w} x {imageSize.h}</div>}
       </div>
 
       <div className="h-px w-full bg-white/10" />
 
       <div className="flex flex-col gap-2.5">
-        <Slider label="Subject Mask" storeKey="maskRadius" min={0.24} max={0.62} step={0.01} />
-        <Slider label="Mask Feather" storeKey="maskSoftness" min={0.04} max={0.32} step={0.01} />
-        <Slider label="Edge Scatter" storeKey="gridScatter" min={0} max={1} step={0.01} />
-        <Slider label="Image Glow" storeKey="imageGlow" min={0} max={2} step={0.05} />
-        <Slider label="Bloom Strength" storeKey="bloomStrength" min={0} max={3} step={0.05} />
-        <Slider label="Bloom Radius" storeKey="bloomRadius" min={0} max={1.5} step={0.05} />
-        <Slider label="Particle Size" storeKey="particleSize" min={0.1} max={3} step={0.05} />
-        <Slider label="Particle Glow" storeKey="glowIntensity" min={0.5} max={4} step={0.1} />
-        <Slider label="Flow Speed" storeKey="flowSpeed" min={0.01} max={0.5} step={0.01} />
-        <Slider label="Flow Range" storeKey="flowAmplitude" min={0} max={0.5} step={0.01} />
-        <Slider label="Mouse Radius" storeKey="mouseRadius" min={0.05} max={2} step={0.05} />
-        <Slider label="Repel X" storeKey="forceX" min={0} max={1} step={0.01} />
-        <Slider label="Repel Y" storeKey="forceY" min={0} max={1} step={0.01} />
-        <Slider label="Repel Z" storeKey="forceZ" min={0} max={1} step={0.01} />
-        <Slider label="Contrast" storeKey="contrast" min={0.5} max={2} step={0.05} />
-        <Slider label="Color Drift" storeKey="colorShiftSpeed" min={0} max={0.5} step={0.01} />
+        <Slider label="主体范围" storeKey="maskRadius" min={0.24} max={0.62} step={0.01} />
+        <Slider label="边缘柔化" storeKey="maskSoftness" min={0.04} max={0.32} step={0.01} />
+        <Slider label="边缘散射" storeKey="gridScatter" min={0} max={1} step={0.01} />
+        <Slider label="图像辉光" storeKey="imageGlow" min={0} max={2} step={0.05} />
+        <Slider label="光晕强度" storeKey="bloomStrength" min={0} max={3} step={0.05} />
+        <Slider label="光晕半径" storeKey="bloomRadius" min={0} max={1.5} step={0.05} />
+        <Slider label="粒子大小" storeKey="particleSize" min={0.1} max={3} step={0.05} />
+        <Slider label="粒子发光" storeKey="glowIntensity" min={0.5} max={4} step={0.1} />
+        <Slider label="流动速度" storeKey="flowSpeed" min={0.01} max={0.5} step={0.01} />
+        <Slider label="流动幅度" storeKey="flowAmplitude" min={0} max={0.5} step={0.01} />
+        <Slider label="鼠标范围" storeKey="mouseRadius" min={0.05} max={2} step={0.05} />
+        <Slider label="横向排斥" storeKey="forceX" min={0} max={1} step={0.01} />
+        <Slider label="纵向排斥" storeKey="forceY" min={0} max={1} step={0.01} />
+        <Slider label="深度排斥" storeKey="forceZ" min={0} max={1} step={0.01} />
+        <Slider label="对比度" storeKey="contrast" min={0.5} max={2} step={0.05} />
+        <Slider label="色彩漂移" storeKey="colorShiftSpeed" min={0} max={0.5} step={0.01} />
       </div>
     </div>
   )

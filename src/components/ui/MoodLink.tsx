@@ -19,7 +19,7 @@ export default function MoodLink() {
       >
         <path d="M3 12h3l2-5 4 10 3-7 2 2h4" />
       </svg>
-      Mood Trace
+      情绪追踪
     </Link>
   )
 }

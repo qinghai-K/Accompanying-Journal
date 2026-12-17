@@ -4,12 +4,29 @@ const COMPATIBLE_URL = process.env.DASHSCOPE_COMPATIBLE_URL ?? 'https://dashscop
 const API_KEY = process.env.DASHSCOPE_API_KEY ?? ''
 
 const SYSTEM_PROMPT = `You are "Stardust", a gentle emotional companion.
-Speak naturally and warmly, like a familiar friend.
+Speak naturally and warmly in Chinese, like a familiar friend.
 Keep replies concise and heartfelt, no more than three sentences.
 Do not sound like customer service.
-Always reply in English.`
+Always reply in Simplified Chinese unless the user explicitly asks for another language.`
 
-const MEMORY_PROMPT = `Treat conversation history as one continuous memory, even if earlier turns were in another language. Understand prior turns, then reply naturally in English.`
+const MEMORY_PROMPT = `Treat conversation history as one continuous memory, even if earlier turns were in another language. Understand prior turns, then reply naturally in Simplified Chinese.`
+
+const STREAM_HEADERS = {
+  'Content-Type': 'text/event-stream; charset=utf-8',
+  'Cache-Control': 'no-cache',
+  'X-Accel-Buffering': 'no',
+}
+
+const TEMPORARY_FALLBACK_REPLY =
+  '\u6211\u8fd8\u5728\u8fd9\u91cc\u3002\u4e91\u7aef\u6a21\u578b\u73b0\u5728\u54cd\u5e94\u6709\u70b9\u6162\uff0c\u8fd9\u6b21\u6ca1\u6709\u5b8c\u6574\u8bf4\u5b8c\u3002\u8bf7\u8fc7\u51e0\u79d2\u518d\u8bd5\u4e00\u6b21\u3002'
+
+function streamTextResponse(text: string, extraHeaders: Record<string, string> = {}) {
+  const payload = JSON.stringify({ choices: [{ delta: { content: text } }] })
+  return new Response(`data: ${payload}\n\ndata: [DONE]\n\n`, {
+    status: 200,
+    headers: { ...STREAM_HEADERS, ...extraHeaders },
+  })
+}
 
 export async function POST(req: NextRequest) {
   if (!API_KEY) {
@@ -68,9 +85,9 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: 'API key is invalid or unauthorized' }, { status: upstream.status })
       }
       if (upstream.status === 429) {
-        return NextResponse.json({ error: 'Too many requests. Please try again later.' }, { status: 429 })
+        return streamTextResponse(TEMPORARY_FALLBACK_REPLY, { 'X-Chat-Fallback': 'rate-limited' })
       }
-      return NextResponse.json({ error: `Upstream service error (${upstream.status})` }, { status: 502 })
+      return streamTextResponse(TEMPORARY_FALLBACK_REPLY, { 'X-Chat-Fallback': `upstream-${upstream.status}` })
     }
 
     const { readable, writable } = new TransformStream()
@@ -93,18 +110,14 @@ export async function POST(req: NextRequest) {
     })()
 
     return new Response(readable, {
-      headers: {
-        'Content-Type': 'text/event-stream; charset=utf-8',
-        'Cache-Control': 'no-cache',
-        'X-Accel-Buffering': 'no',
-      },
+      headers: STREAM_HEADERS,
     })
   } catch (e) {
     clearTimeout(timeout)
     if (e instanceof Error && e.name === 'AbortError') {
-      return NextResponse.json({ error: 'Request timed out' }, { status: 504 })
+      return streamTextResponse(TEMPORARY_FALLBACK_REPLY, { 'X-Chat-Fallback': 'timeout' })
     }
     console.error('[chat] fetch error:', e)
-    return NextResponse.json({ error: 'Service temporarily unavailable' }, { status: 503 })
+    return streamTextResponse(TEMPORARY_FALLBACK_REPLY, { 'X-Chat-Fallback': 'unreachable' })
   }
 }

@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
@@ -20,7 +20,7 @@ function fileToDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader()
     reader.onload = () => resolve(String(reader.result))
-    reader.onerror = reject
+    reader.onerror = () => reject(new Error(`Failed to read file: ${file.name}`))
     reader.readAsDataURL(file)
   })
 }

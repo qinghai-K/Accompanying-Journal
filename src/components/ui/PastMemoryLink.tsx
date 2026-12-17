@@ -18,7 +18,7 @@ export default function PastMemoryLink() {
         <circle cx="12" cy="12" r="10" />
         <polyline points="12 6 12 12 16 14" />
       </svg>
-      Memory Gallery
+      记忆回廊
       <span className="text-[9px] tabular-nums opacity-60">{count}</span>
     </Link>
   )
